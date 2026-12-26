@@ -46,7 +46,7 @@
 每个时间步的生成既依赖之前的自回归状态, 也依赖当前到达的外部输入. 可以抽象为:
 
 $$
-y_t \sim p_\theta(y_t \mid x_{\leq t}, y_{<t})
+y_t \sim p_\theta(y_t \mid x_{\leq t}, y_{\lt t})
 $$
 
 这有一点类似于传统 Seq2Seq 中 Decoder 同时依赖 Encoder 信息和自身历史输出的机制, 只是这里的外部输入也在不断增长.
