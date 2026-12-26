@@ -11,9 +11,11 @@
 
 基于这两个问题, 我们归纳出了三种基本架构. 这是一种用于帮助理解推理机制的分类, 而不是严格互斥的学术分类.
 
-![三种全双工推理架构的五泳道时序对比](./assets/full-duplex-timing.svg)
+![三种全双工推理架构的五泳道时序对比 (Gemini)](./assets/full-duplex-timing-interactive.svg)
 
-图中的三种架构共享同一示意物理时间轴, 用 Clock / Event, User Input, Model Compute, Context Update 和 Speaker Output 五条泳道展示同一次用户打断在不同机制中的处理过程. 时间间隔, 上下文更新和播放截断均为教学示意, 并非真实模型的 GPU Trace, 也不代表具体 KV Cache 实现.
+图中的三种架构共享同一示意物理时间轴, 用 Clock / Event, User Input, GPU Compute, KV Cache 和 Speaker 五条泳道展示同一次用户打断在不同机制中的处理过程. 图中的延迟, GPU 活跃率, 上下文更新及 KV 回滚均为教学示意, 并非真实模型的 GPU Trace, 也不代表所有模型的具体实现.
+
+[交互版 SVG](./assets/full-duplex-timing-interactive.svg) (下载后用浏览器打开, 可调整打断时刻) | [原时序对比图](./assets/full-duplex-timing.svg)
 
 #### A. Chunk Interleaving (块交错)
 
