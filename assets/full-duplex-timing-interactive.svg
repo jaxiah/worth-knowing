@@ -1,0 +1,1370 @@
+<svg id="root-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1264" width="1280" height="1264">
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .panel { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.4; rx: 10; }
+      .toolbar { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.3; rx: 9; }
+      .lane-bg { fill: #F8FAFC; stroke: #E2E8F0; stroke-width: 1; rx: 4; }
+      .lane-bg-alt { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 1; rx: 4; }
+      .title { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #475569; }
+      .sec-title { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .lane-lbl { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #334155; }
+      .lane-sub { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 9.5px; fill: #64748B; }
+      .txt { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 10.5px; fill: #1E293B; }
+      .txt-sm { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 9.5px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; font-weight: 600; }
+      .mono-xs { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 8.5px; font-weight: 600; }
+      .kpi-pill { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1; rx: 5; }
+      .kpi-pill-warn { fill: #FEF2F2; stroke: #FCA5A5; stroke-width: 1; rx: 5; }
+      .kpi-pill-ok { fill: #ECFDF5; stroke: #6EE7B7; stroke-width: 1; rx: 5; }
+      .kpi-pill-amber { fill: #FFFBEB; stroke: #FCD34D; stroke-width: 1; rx: 5; }
+      .btn { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.2; rx: 6; cursor: pointer; }
+      .btn:hover { fill: #E2E8F0; }
+      .btn-active { fill: #2563EB; stroke: #1D4ED8; stroke-width: 1.2; rx: 6; cursor: pointer; }
+      .btn-danger { fill: #E11D48; stroke: #BE123C; stroke-width: 1.2; rx: 6; cursor: pointer; }
+      .grid-line { stroke: #E2E8F0; stroke-width: 1; stroke-dasharray: 3 3; }
+      .blk-pf { fill: #DBEAFE; stroke: #2563EB; stroke-width: 1.2; rx: 3; }
+      .blk-pf-barge { fill: #BFDBFE; stroke: #1D4ED8; stroke-width: 1.6; rx: 3; }
+      .blk-dec { fill: #D1FAE5; stroke: #059669; stroke-width: 1.2; rx: 3; }
+      .blk-dec-new { fill: #CCFBF1; stroke: #0D9488; stroke-width: 1.4; rx: 3; }
+      .blk-fused { fill: #E0E7FF; stroke: #4F46E5; stroke-width: 1.2; rx: 3; }
+      .blk-idle { fill: #F8FAFC; stroke: #94A3B8; stroke-width: 1.1; stroke-dasharray: 4 3; rx: 3; }
+      .blk-sleep { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1; stroke-dasharray: 3 3; rx: 3; }
+      .blk-in-sil { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1; rx: 3; }
+      .blk-in-barge { fill: #FFE4E6; stroke: #E11D48; stroke-width: 1.5; rx: 3; }
+      .blk-kv-u { fill: #EFF6FF; stroke: #3B82F6; stroke-width: 1.1; rx: 3; }
+      .blk-kv-a { fill: #ECFDF5; stroke: #10B981; stroke-width: 1.1; rx: 3; }
+      .blk-kv-commit { fill: #E0E7FF; stroke: #4F46E5; stroke-width: 1.2; rx: 3; }
+      .blk-kv-unplay { fill: #FEF3C7; stroke: #D97706; stroke-width: 1.2; rx: 3; }
+      .blk-kv-trunc { fill: url(#pat-red); stroke: #E11D48; stroke-width: 1.3; rx: 3; }
+      .blk-overlap { fill: url(#pat-amber); stroke: #D97706; stroke-width: 1.4; rx: 3; }
+      .blk-spk { fill: #A7F3D0; stroke: #059669; stroke-width: 1.2; rx: 3; }
+      .blk-spk-new { fill: #99F6E4; stroke: #0D9488; stroke-width: 1.3; rx: 3; }
+      .blk-spk-ghost { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.1; stroke-dasharray: 3 3; rx: 3; }
+      .lnk-clk { stroke: #94A3B8; stroke-width: 1.1; stroke-dasharray: 2 2; fill: none; }
+      .lnk-in { stroke: #3B82F6; stroke-width: 1.2; fill: none; }
+      .lnk-loop { stroke: #6366F1; stroke-width: 1.15; fill: none; }
+      .lnk-out { stroke: #059669; stroke-width: 1.2; fill: none; }
+      .lnk-red { stroke: #E11D48; stroke-width: 1.7; fill: none; }
+      .lnk-red-dash { stroke: #E11D48; stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; }
+      .lnk-amber { stroke: #D97706; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .hoverable { cursor: pointer; transition: opacity 0.12s; }
+      .hoverable:hover { filter: brightness(0.95); }
+    </style>
+
+    <pattern id="pat-red" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#FFF1F2" />
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#FDA4AF" stroke-width="2.4" />
+    </pattern>
+    <pattern id="pat-amber" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#FFFBEB" />
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#FCD34D" stroke-width="2.4" />
+    </pattern>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#64748B" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#4F46E5" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#E11D48" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#D97706" />
+    </marker>
+  </defs>
+
+  
+  <rect class="bg" x="0" y="0" width="1280" height="1264" />
+
+  
+  
+  
+  <text class="title" x="24" y="34">全双工大模型三大执行范式: 毫秒级五泳道时序对齐图 (0 ms - 1600 ms)</text>
+  <text class="subtitle" x="24" y="54">共享物理横轴对比 Chunk Interleaving (时钟轮询) vs Sync Channel Fusion (帧级拉链锁步) vs Async Autoregressive (事件中断 + KV 事务回滚)</text>
+
+  
+  <rect id="mode-pill" x="976" y="18" width="280" height="28" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" />
+  <circle id="mode-dot" cx="994" cy="32" r="4.5" fill="#3B82F6" />
+  <text id="mode-text" class="mono" fill="#1D4ED8" x="1006" y="36">静态视图 (浏览器打开解锁交互)</text>
+
+  
+  <rect class="toolbar" x="24" y="66" width="1232" height="42" />
+
+  
+  <g id="btn-barge" class="hoverable">
+    <rect id="btn-barge-bg" class="btn-danger" x="36" y="74" width="136" height="26" />
+    <text id="btn-barge-txt" class="mono" fill="#FFFFFF" x="50" y="91">Barge-in: ON</text>
+  </g>
+
+  
+  <text class="txt" font-weight="700" x="188" y="91">打断时刻 t_barge:</text>
+  <g id="slider-area" style="cursor:ew-resize">
+    <rect x="304" y="75" width="232" height="24" fill="transparent" />
+    <rect x="308" y="84" width="224" height="6" rx="3" fill="#E2E8F0" />
+    <rect id="slider-fill" x="308" y="84" width="75" height="6" rx="3" fill="#E11D48" />
+    <circle id="slider-thumb" cx="383" cy="87" r="8" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5" />
+  </g>
+  <rect x="544" y="75" width="66" height="24" rx="5" fill="#FFF1F2" stroke="#FDA4AF" />
+  <text id="slider-val" class="mono" fill="#BE123C" x="554" y="91">520 ms</text>
+
+  
+  <g id="btn-play" class="hoverable">
+    <rect id="btn-play-bg" class="btn" x="626" y="74" width="84" height="26" />
+    <text id="btn-play-txt" class="mono" fill="#0F172A" x="642" y="91">▶ 扫频</text>
+  </g>
+  <g id="btn-reset" class="hoverable">
+    <rect class="btn" x="718" y="74" width="62" height="26" />
+    <text class="mono" fill="#334155" x="731" y="91">↺ 重置</text>
+  </g>
+
+  
+  <g transform="translate(800, 79)">
+    <rect class="blk-pf" x="0" y="2" width="12" height="12" />
+    <text class="txt-sm" x="16" y="12">Prefill</text>
+    <rect class="blk-dec" x="56" y="2" width="12" height="12" />
+    <text class="txt-sm" x="72" y="12">Decode</text>
+    <rect class="blk-fused" x="118" y="2" width="12" height="12" />
+    <text class="txt-sm" x="134" y="12">融合步/已播KV</text>
+    <rect class="blk-idle" x="212" y="2" width="12" height="12" />
+    <text class="txt-sm" x="228" y="12">Idle气泡</text>
+    <rect class="blk-overlap" x="280" y="2" width="12" height="12" />
+    <text class="txt-sm" x="296" y="12">重叠风险</text>
+    <rect class="blk-kv-trunc" x="350" y="2" width="12" height="12" />
+    <text class="txt-sm" x="366" y="12">打断/回滚截断</text>
+  </g>
+
+  
+  
+  
+  <g id="time-ruler">
+    <rect x="24" y="116" width="1232" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" />
+    <text class="mono" fill="#475569" x="38" y="134">物理时间轴 (ms)</text>
+    
+    <g id="grid-lines">
+      <line class="grid-line" x1="180" y1="144" x2="180" y2="1150" />
+      <text class="mono" fill="#334155" x="172" y="134">0</text>
+      <line class="grid-line" x1="310" y1="144" x2="310" y2="1150" />
+      <text class="mono" fill="#334155" x="298" y="134">200</text>
+      <line class="grid-line" x1="440" y1="144" x2="440" y2="1150" />
+      <text class="mono" fill="#334155" x="428" y="134">400</text>
+      <line class="grid-line" x1="570" y1="144" x2="570" y2="1150" />
+      <text class="mono" fill="#334155" x="558" y="134">600</text>
+      <line class="grid-line" x1="700" y1="144" x2="700" y2="1150" />
+      <text class="mono" fill="#334155" x="688" y="134">800</text>
+      <line class="grid-line" x1="830" y1="144" x2="830" y2="1150" />
+      <text class="mono" fill="#334155" x="815" y="134">1000</text>
+      <line class="grid-line" x1="960" y1="144" x2="960" y2="1150" />
+      <text class="mono" fill="#334155" x="945" y="134">1200</text>
+      <line class="grid-line" x1="1090" y1="144" x2="1090" y2="1150" />
+      <text class="mono" fill="#334155" x="1075" y="134">1400</text>
+      <line class="grid-line" x1="1220" y1="144" x2="1220" y2="1150" />
+      <text class="mono" fill="#334155" x="1205" y="134">1600</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <rect class="panel" x="24" y="152" width="1232" height="318" />
+  <text class="sec-title" x="38" y="176">1. Chunk Interleaving (块交错 / Micro-Turn · 400ms 切片)</text>
+  <text class="txt-sm" x="412" y="176">代表: TML Inkling (200ms), MiniCPM-o 4.5 / Realtime-Venus (1s)</text>
+
+  
+  <g id="kpi-chunk">
+    <rect class="kpi-pill-warn" x="760" y="160" width="142" height="22" />
+    <text id="kpi-chunk-lat" class="mono" fill="#BE123C" x="770" y="175">打断感知: 325 ms</text>
+    <rect class="kpi-pill" x="910" y="160" width="146" height="22" />
+    <text class="mono" fill="#334155" x="920" y="175">GPU 活跃: 41% (脉冲)</text>
+    <rect class="kpi-pill-amber" x="1064" y="160" width="180" height="22" />
+    <text id="kpi-chunk-note" class="mono" fill="#B45309" x="1074" y="175">等待时钟沿: 280 ms</text>
+  </g>
+
+  
+  <text class="lane-lbl" x="38" y="210">Clock (400ms)</text>
+  <text class="lane-sub" x="38" y="222">外部时钟驱动</text>
+  <rect class="lane-bg" x="180" y="192" width="1040" height="34" />
+
+  <text class="lane-lbl" x="38" y="253">User Input</text>
+  <text class="lane-sub" x="38" y="266">静音/语音攒包</text>
+  <rect class="lane-bg-alt" x="180" y="232" width="1040" height="42" />
+
+  <text class="lane-lbl" x="38" y="303">GPU Compute</text>
+  <text class="lane-sub" x="38" y="316">Prefill + 短Decode</text>
+  <rect class="lane-bg" x="180" y="280" width="1040" height="50" />
+
+  <text class="lane-lbl" x="38" y="357">KV Cache</text>
+  <text class="lane-sub" x="38" y="370">单序列块交替</text>
+  <rect class="lane-bg-alt" x="180" y="336" width="1040" height="42" />
+
+  <text class="lane-lbl" x="38" y="409">Speaker (1x)</text>
+  <text class="lane-sub" x="38" y="422">按切片拼接播报</text>
+  <rect class="lane-bg" x="180" y="384" width="1040" height="46" />
+
+  <text class="txt-sm" x="38" y="454">核心特征: 吐出 &lt;chunk_eos&gt; 后 GPU 强制停机空等; 即使静音也需外部定时注入驱动; 打断延迟受限于时钟沿量化抖动 (0 - 400 ms).</text>
+
+  
+  <g id="dyn-chunk">
+    
+    <path d="M180 218 L180 200 L188 200 L188 218 L440 218 L440 200 L448 200 L448 218 L700 218 L700 200 L708 200 L708 218 L960 218 L960 200 L968 200 L968 218 L1220 218 L1220 200" fill="none" stroke="#64748B" stroke-width="1.6" />
+    <text class="mono-xs" fill="#475569" x="192" y="212">Tick 0</text>
+    <text class="mono-xs" fill="#475569" x="452" y="212">Tick 1 (400ms)</text>
+    <text class="mono-xs" fill="#BE123C" x="712" y="212">Tick 2 (800ms · 捕获打断)</text>
+    <text class="mono-xs" fill="#475569" x="972" y="212">Tick 3 (1200ms)</text>
+    
+    <line class="lnk-clk" x1="180" y1="226" x2="180" y2="280" marker-end="url(#arr-slate)" />
+    <line class="lnk-clk" x1="440" y1="226" x2="440" y2="280" marker-end="url(#arr-slate)" />
+    <line class="lnk-red-dash" x1="700" y1="226" x2="700" y2="280" marker-end="url(#arr-red)" />
+    <line class="lnk-clk" x1="960" y1="226" x2="960" y2="280" marker-end="url(#arr-slate)" />
+
+    
+    <rect class="blk-in-sil" x="180" y="238" width="256" height="30" />
+    <text class="txt-sm" x="236" y="257">U1 采集窗 (静音驱动包)</text>
+    <rect class="blk-in-sil" x="440" y="238" width="256" height="30" />
+    <rect class="blk-in-barge" x="518" y="238" width="169" height="30" />
+    <text class="mono-xs" fill="#BE123C" x="526" y="257">打断语音 (滞留缓冲 280ms)</text>
+    <rect class="blk-in-sil" x="700" y="238" width="256" height="30" />
+    <text class="txt-sm" x="760" y="257">U3 采集窗 (静音驱动包)</text>
+    <rect class="blk-in-sil" x="960" y="238" width="258" height="30" />
+    <text class="txt-sm" x="1020" y="257">U4 采集窗 (静音驱动包)</text>
+
+    
+    
+    <rect class="blk-pf" x="180" y="287" width="29" height="36" />
+    <text class="mono-xs" fill="#1D4ED8" x="188" y="309">PF</text>
+    <rect class="blk-dec" x="209" y="287" width="78" height="36" />
+    <text class="mono-xs" fill="#047857" x="226" y="309">Decode A0</text>
+    <line x1="287" y1="284" x2="287" y2="326" stroke="#D97706" stroke-width="2" />
+    <text class="mono-xs" fill="#B45309" x="290" y="294">eos</text>
+    <rect class="blk-idle" x="291" y="287" width="146" height="36" />
+    <text class="txt-sm" x="320" y="309">Idle 气泡 (235ms)</text>
+
+    
+    <rect class="blk-pf" x="440" y="287" width="29" height="36" />
+    <text class="mono-xs" fill="#1D4ED8" x="448" y="309">PF</text>
+    <rect class="blk-dec" x="469" y="287" width="78" height="36" />
+    <text class="mono-xs" fill="#047857" x="486" y="309">Decode A1</text>
+    <line x1="547" y1="284" x2="547" y2="326" stroke="#D97706" stroke-width="2" />
+    <text class="mono-xs" fill="#B45309" x="550" y="294">eos</text>
+    <rect class="blk-idle" x="551" y="287" width="146" height="36" />
+    <text class="txt-sm" x="580" y="309">Idle 气泡 (235ms)</text>
+
+    
+    <rect class="blk-pf-barge" x="700" y="287" width="29" height="36" />
+    <text class="mono-xs" fill="#1E3A8A" x="705" y="309">PF*</text>
+    <rect class="blk-dec-new" x="729" y="287" width="78" height="36" />
+    <text class="mono-xs" fill="#0F766E" x="742" y="309">新回复 A2*</text>
+    <line x1="807" y1="284" x2="807" y2="326" stroke="#D97706" stroke-width="2" />
+    <text class="mono-xs" fill="#B45309" x="810" y="294">eos</text>
+    <rect class="blk-idle" x="811" y="287" width="146" height="36" />
+    <text class="txt-sm" x="840" y="309">Idle 气泡 (235ms)</text>
+
+    
+    <rect class="blk-pf" x="960" y="287" width="29" height="36" />
+    <text class="mono-xs" fill="#1D4ED8" x="968" y="309">PF</text>
+    <rect class="blk-dec-new" x="989" y="287" width="78" height="36" />
+    <text class="mono-xs" fill="#0F766E" x="1002" y="309">新回复 A3*</text>
+    <line x1="1067" y1="284" x2="1067" y2="326" stroke="#D97706" stroke-width="2" />
+    <rect class="blk-idle" x="1071" y="287" width="146" height="36" />
+    <text class="txt-sm" x="1100" y="309">Idle 气泡 (235ms)</text>
+
+    
+    <path class="lnk-red-dash" d="M518 268 L518 276 L697 276 L697 285" marker-end="url(#arr-red)" />
+
+    
+    <line x1="180" y1="357" x2="1218" y2="357" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect class="blk-kv-u" x="180" y="343" width="29" height="28" /><text class="mono-xs" fill="#1D4ED8" x="188" y="360">U0</text>
+    <rect class="blk-kv-a" x="209" y="343" width="78" height="28" /><text class="mono-xs" fill="#047857" x="240" y="360">A0</text>
+    <rect class="blk-kv-u" x="440" y="343" width="29" height="28" /><text class="mono-xs" fill="#1D4ED8" x="448" y="360">U1</text>
+    <rect class="blk-kv-a" x="469" y="343" width="78" height="28" /><text class="mono-xs" fill="#047857" x="500" y="360">A1</text>
+    <rect class="blk-in-barge" x="700" y="343" width="29" height="28" /><text class="mono-xs" fill="#BE123C" x="705" y="360">U2*</text>
+    <rect class="blk-dec-new" x="729" y="343" width="78" height="28" /><text class="mono-xs" fill="#0F766E" x="758" y="360">A2*</text>
+    <rect class="blk-kv-u" x="960" y="343" width="29" height="28" /><text class="mono-xs" fill="#1D4ED8" x="968" y="360">U3</text>
+    <rect class="blk-dec-new" x="989" y="343" width="78" height="28" /><text class="mono-xs" fill="#0F766E" x="1018" y="360">A3*</text>
+
+    
+    <rect class="blk-spk" x="287" y="392" width="258" height="30" />
+    <text class="mono-xs" fill="#065F46" x="372" y="411">播放 A0 (400ms)</text>
+    <rect class="blk-spk" x="547" y="392" width="258" height="30" />
+    <text class="mono-xs" fill="#065F46" x="614" y="411">A1 继续播放 (打断尚未生效)</text>
+    <rect class="blk-spk-new" x="807" y="392" width="258" height="30" />
+    <text class="mono-xs" fill="#115E59" x="886" y="411">播放新回复 A2* (400ms)</text>
+    <rect class="blk-spk-new" x="1067" y="392" width="151" height="30" />
+    <text class="mono-xs" fill="#115E59" x="1108" y="411">播放 A3* ...</text>
+    
+    <line class="lnk-out" x1="287" y1="323" x2="287" y2="390" marker-end="url(#arr-green)" />
+    <line class="lnk-out" x1="547" y1="323" x2="547" y2="390" marker-end="url(#arr-green)" />
+    <line class="lnk-out" x1="807" y1="323" x2="807" y2="390" marker-end="url(#arr-green)" />
+  </g>
+
+  
+  
+  
+  <rect class="panel" x="24" y="484" width="1232" height="318" />
+  <text class="sec-title" x="38" y="508">2. Sync Channel Fusion (同步通道融合 · 80ms / 12.5Hz 拉链锁步)</text>
+  <text class="txt-sm" x="456" y="508">代表: Moshi, PersonaPlex, Nemotron VoiceChat, Haru (133ms)</text>
+
+  
+  <g id="kpi-sync">
+    <rect class="kpi-pill-ok" x="760" y="492" width="142" height="22" />
+    <text id="kpi-sync-lat" class="mono" fill="#047857" x="772" y="507">打断感知: 68 ms</text>
+    <rect class="kpi-pill" x="910" y="492" width="146" height="22" />
+    <text class="mono" fill="#334155" x="918" y="507">GPU 活跃: 35% (极均匀)</text>
+    <rect class="kpi-pill-amber" x="1064" y="492" width="180" height="22" />
+    <text id="kpi-sync-note" class="mono" fill="#B45309" x="1072" y="507">双流重叠干扰窗: 160ms</text>
+  </g>
+
+  
+  <text class="lane-lbl" x="38" y="542">Clock (80ms)</text>
+  <text class="lane-sub" x="38" y="554">12.5Hz 帧锁步</text>
+  <rect class="lane-bg" x="180" y="524" width="1040" height="34" />
+
+  <text class="lane-lbl" x="38" y="585">Input u_k</text>
+  <text class="lane-sub" x="38" y="598">每步直注输入层</text>
+  <rect class="lane-bg-alt" x="180" y="564" width="1040" height="42" />
+
+  <text class="lane-lbl" x="38" y="635">GPU Fused</text>
+  <text class="lane-sub" x="38" y="648">W[u_k || a_{k-1}]</text>
+  <rect class="lane-bg" x="180" y="612" width="1040" height="50" />
+
+  <text class="lane-lbl" x="38" y="689">KV Cache</text>
+  <text class="lane-sub" x="38" y="702">紧凑单轨双流</text>
+  <rect class="lane-bg-alt" x="180" y="668" width="1040" height="42" />
+
+  <text class="lane-lbl" x="38" y="741">Speaker (1x)</text>
+  <text class="lane-sub" x="38" y="754">80ms 流式声码</text>
+  <rect class="lane-bg" x="180" y="716" width="1040" height="46" />
+
+  <text class="txt-sm" x="38" y="786">核心特征: 无 Prefill 尖峰, 每 80ms 同时吃入当前帧 u_k 与上一步自身输出 a_{k-1} (拉链回环); 响应最快, 但打断瞬间存在残差流上下文污染风险.</text>
+
+  
+  <g id="dyn-sync">
+    
+    <path d="M180 550 L180 532 L185 532 L185 550 L232 550 L232 532 L237 532 L237 550 L284 550 L284 532 L289 532 L289 550 L336 550 L336 532 L341 532 L341 550 L388 550 L388 532 L393 532 L393 550 L440 550 L440 532 L445 532 L445 550 L492 550 L492 532 L497 532 L497 550 L544 550 L544 532 L549 532 L549 550 L596 550 L596 532 L601 532 L601 550 L648 550 L648 532 L653 532 L653 550 L700 550 L700 532 L705 532 L705 550 L752 550 L752 532 L757 532 L757 550 L804 550 L804 532 L809 532 L809 550 L856 550 L856 532 L861 532 L861 550 L908 550 L908 532 L913 532 L913 550 L960 550 L960 532 L965 532 L965 550 L1012 550 L1012 532 L1017 532 L1017 550 L1064 550 L1064 532 L1069 532 L1069 550 L1116 550 L1116 532 L1121 532 L1121 550 L1168 550 L1168 532 L1173 532 L1173 550 L1220 550" fill="none" stroke="#6366F1" stroke-width="1.3" />
+    <text class="mono-xs" fill="#4338CA" x="190" y="544">每 80ms 均匀节拍 (20 frames / 1.6s)</text>
+
+    
+    <rect class="blk-in-sil" x="180" y="571" width="338" height="28" />
+    <text class="txt-sm" x="282" y="589">静音帧 u0..u6 (每帧 80ms)</text>
+    <rect class="blk-in-barge" x="518" y="571" width="169" height="28" />
+    <text class="mono-xs" fill="#BE123C" x="540" y="589">打断语音帧 u7..u9</text>
+    <rect class="blk-in-sil" x="687" y="571" width="533" height="28" />
+    <text class="txt-sm" x="880" y="589">后续静音帧 u10..u19</text>
+
+    
+    
+    <g>
+      <rect class="blk-fused" x="180" y="622" width="18" height="32" /><text class="mono-xs" fill="#3730A3" x="183" y="641">S0</text>
+      <rect class="blk-fused" x="232" y="622" width="18" height="32" /><text class="mono-xs" fill="#3730A3" x="235" y="641">S1</text>
+      <rect class="blk-fused" x="284" y="622" width="18" height="32" /><text class="mono-xs" fill="#3730A3" x="287" y="641">S2</text>
+      <rect class="blk-fused" x="336" y="622" width="18" height="32" /><text class="mono-xs" fill="#3730A3" x="339" y="641">S3</text>
+      <rect class="blk-fused" x="388" y="622" width="18" height="32" /><text class="mono-xs" fill="#3730A3" x="391" y="641">S4</text>
+      <rect class="blk-fused" x="440" y="622" width="18" height="32" /><text class="mono-xs" fill="#3730A3" x="443" y="641">S5</text>
+      <rect class="blk-fused" x="492" y="622" width="18" height="32" /><text class="mono-xs" fill="#3730A3" x="495" y="641">S6</text>
+      
+      <rect class="blk-overlap" x="541" y="616" width="104" height="42" />
+      <rect class="blk-in-barge" x="544" y="622" width="18" height="32" /><text class="mono-xs" fill="#BE123C" x="547" y="641">S7</text>
+      <rect class="blk-in-barge" x="596" y="622" width="18" height="32" /><text class="mono-xs" fill="#BE123C" x="599" y="641">S8</text>
+      <text class="mono-xs" fill="#B45309" x="564" y="626">重叠干扰</text>
+      
+      <rect class="blk-dec-new" x="648" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="651" y="641">S9</text>
+      <rect class="blk-dec-new" x="700" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="701" y="641">10</text>
+      <rect class="blk-dec-new" x="752" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="753" y="641">11</text>
+      <rect class="blk-dec-new" x="804" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="805" y="641">12</text>
+      <rect class="blk-dec-new" x="856" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="857" y="641">13</text>
+      <rect class="blk-dec-new" x="908" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="909" y="641">14</text>
+      <rect class="blk-dec-new" x="960" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="961" y="641">15</text>
+      <rect class="blk-dec-new" x="1012" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="1013" y="641">16</text>
+      <rect class="blk-dec-new" x="1064" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="1065" y="641">17</text>
+      <rect class="blk-dec-new" x="1116" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="1117" y="641">18</text>
+      <rect class="blk-dec-new" x="1168" y="622" width="18" height="32" /><text class="mono-xs" fill="#0F766E" x="1169" y="641">19</text>
+    </g>
+
+    
+    <g>
+      <path class="lnk-loop" d="M198 638 L229 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M250 638 L281 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M302 638 L333 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M354 638 L385 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M406 638 L437 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M458 638 L489 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M510 638 L541 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-red" d="M562 638 L593 638" marker-end="url(#arr-red)" />
+      <path class="lnk-loop" d="M614 638 L645 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M666 638 L697 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M718 638 L749 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M770 638 L801 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M822 638 L853 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M874 638 L905 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M926 638 L957 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M978 638 L1009 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M1030 638 L1061 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M1082 638 L1113 638" marker-end="url(#arr-indigo)" />
+      <path class="lnk-loop" d="M1134 638 L1165 638" marker-end="url(#arr-indigo)" />
+      
+      <line class="lnk-in" x1="189" y1="599" x2="189" y2="619" marker-end="url(#arr-blue)" />
+      <line class="lnk-in" x1="293" y1="599" x2="293" y2="619" marker-end="url(#arr-blue)" />
+      <line class="lnk-in" x1="397" y1="599" x2="397" y2="619" marker-end="url(#arr-blue)" />
+      <line class="lnk-in" x1="501" y1="599" x2="501" y2="619" marker-end="url(#arr-blue)" />
+      <line class="lnk-red" x1="553" y1="599" x2="553" y2="619" marker-end="url(#arr-red)" />
+      <line class="lnk-red" x1="605" y1="599" x2="605" y2="619" marker-end="url(#arr-red)" />
+      <line class="lnk-in" x1="657" y1="599" x2="657" y2="619" marker-end="url(#arr-blue)" />
+      <line class="lnk-in" x1="813" y1="599" x2="813" y2="619" marker-end="url(#arr-blue)" />
+      <line class="lnk-in" x1="969" y1="599" x2="969" y2="619" marker-end="url(#arr-blue)" />
+      <line class="lnk-in" x1="1125" y1="599" x2="1125" y2="619" marker-end="url(#arr-blue)" />
+    </g>
+
+    
+    <rect class="blk-kv-commit" x="180" y="675" width="364" height="28" />
+    <text class="mono-xs" fill="#3730A3" x="266" y="693">紧凑融合单轨 [u0+a-1] .. [u6+a5]</text>
+    <rect class="blk-overlap" x="544" y="675" width="104" height="28" />
+    <text class="mono-xs" fill="#92400E" x="556" y="693">重叠叠加槽</text>
+    <rect class="blk-dec-new" x="648" y="675" width="570" height="28" />
+    <text class="mono-xs" fill="#0F766E" x="826" y="693">转向后融合单轨 [u9+a8] .. [u19+a18] (序列长度减半)</text>
+
+    
+    <rect class="blk-spk" x="198" y="724" width="364" height="30" />
+    <text class="mono-xs" fill="#065F46" x="292" y="743">80ms 流式连续出声 a0..a6 (极低首音延迟)</text>
+    <rect class="blk-overlap" x="562" y="724" width="104" height="30" />
+    <text class="mono-xs" fill="#92400E" x="580" y="743">减速/刹停</text>
+    <rect class="blk-spk-new" x="666" y="724" width="552" height="30" />
+    <text class="mono-xs" fill="#115E59" x="854" y="743">新意图流式出声 a9*..a19* (68ms 快速切入)</text>
+    <line class="lnk-out" x1="198" y1="654" x2="198" y2="721" marker-end="url(#arr-green)" />
+    <line class="lnk-red" x1="562" y1="654" x2="562" y2="721" marker-end="url(#arr-red)" />
+  </g>
+
+  
+  
+  
+  <rect class="panel" x="24" y="816" width="1232" height="334" />
+  <text class="sec-title" x="38" y="840">3. Async Autoregressive (事件驱动异步自回归 · 3x 全速生成 + 160ms 门控 + KV 事务回滚)</text>
+  <text class="txt-sm" x="598" y="840">代表: EdgeIn-Omni-2B, Freeze-Omni, AsyncLLM</text>
+
+  
+  <g id="kpi-async">
+    <rect class="kpi-pill-ok" x="870" y="824" width="176" height="22" />
+    <text id="kpi-async-lat" class="mono" fill="#047857" x="880" y="839">Flush 120ms / 重算 180ms</text>
+    <rect class="kpi-pill-warn" x="1054" y="824" width="190" height="22" />
+    <text id="kpi-async-rb" class="mono" fill="#BE123C" x="1064" y="839">回滚丢弃: 690 ms 未播KV</text>
+  </g>
+
+  
+  <text class="lane-lbl" x="38" y="874">Event Gate</text>
+  <text class="lane-sub" x="38" y="886">160ms 轻量语义头</text>
+  <rect class="lane-bg" x="180" y="856" width="1040" height="34" />
+
+  <text class="lane-lbl" x="38" y="917">User Input</text>
+  <text class="lane-sub" x="38" y="930">静音不唤醒主干</text>
+  <rect class="lane-bg-alt" x="180" y="896" width="1040" height="42" />
+
+  <text class="lane-lbl" x="38" y="967">GPU Thinker</text>
+  <text class="lane-sub" x="38" y="980">3x 自由全速/休眠</text>
+  <rect class="lane-bg" x="180" y="944" width="1040" height="50" />
+
+  <text class="lane-lbl" x="38" y="1024">KV Cache</text>
+  <text class="lane-sub" x="38" y="1037">已播提交 vs 回滚</text>
+  <rect class="lane-bg-alt" x="180" y="1000" width="1040" height="48" />
+
+  <text class="lane-lbl" x="38" y="1081">Speaker (1x)</text>
+  <text class="lane-sub" x="38" y="1094">慢播队列 + Flush</text>
+  <rect class="lane-bg" x="180" y="1054" width="1040" height="48" />
+
+  <text class="txt-sm" x="38" y="1126">核心特征: GPU 脱离播报时钟以 3x 全速跑到自然 &lt;eos&gt; 后彻底休眠 (零静音算力); 真打断触发 "Instant Flush -&gt; 按 audio_end_ms 回滚未播 KV -&gt; 句中 Prefill".</text>
+
+  
+  <g id="dyn-async">
+    
+    <line x1="180" y1="876" x2="1220" y2="876" stroke="#94A3B8" stroke-width="1.4" />
+    <text class="mono-xs" fill="#64748B" x="210" y="871">静音/附和期间静默 (零主干唤醒)</text>
+    <path d="M592 876 L596 860 L600 876" fill="#E11D48" stroke="#BE123C" stroke-width="1.4" />
+    <rect x="606" y="861" width="166" height="20" rx="4" fill="#FFE4E6" stroke="#E11D48" />
+    <text class="mono-xs" fill="#BE123C" x="614" y="874">Switch 中断 @ 640ms!</text>
+
+    
+    <rect class="blk-pf" x="180" y="903" width="32" height="28" />
+    <text class="mono-xs" fill="#1D4ED8" x="185" y="921">Init</text>
+    <rect class="blk-in-barge" x="518" y="903" width="169" height="28" />
+    <text class="mono-xs" fill="#BE123C" x="542" y="921">真打断语音 (520-780ms)</text>
+
+    
+    
+    <rect class="blk-pf" x="180" y="951" width="32.5" height="36" />
+    <text class="mono-xs" fill="#1D4ED8" x="189" y="973">PF</text>
+    
+    <rect class="blk-dec" x="212.5" y="951" width="260" height="36" />
+    <text class="mono-xs" fill="#047857" x="256" y="968">3x 自由全速 Decode (生成 1200ms 文本)</text>
+    <text class="mono-xs" fill="#065F46" x="294" y="981">跑完即停, 无需时钟驱动</text>
+    <line x1="472.5" y1="948" x2="472.5" y2="990" stroke="#059669" stroke-width="2" />
+    <text class="mono-xs" fill="#047857" x="476" y="959">&lt;eos&gt;</text>
+    
+    <rect class="blk-sleep" x="476" y="951" width="118" height="36" />
+    <text class="txt-sm" x="498" y="973">GPU 休眠 (0 FLOP)</text>
+    
+    <rect x="596" y="951" width="6.5" height="36" fill="#E11D48" rx="2" />
+    
+    <rect class="blk-pf-barge" x="602.5" y="951" width="32.5" height="36" />
+    <text class="mono-xs" fill="#1E3A8A" x="608" y="973">PF*</text>
+    
+    <rect class="blk-dec-new" x="635" y="951" width="195" height="36" />
+    <text class="mono-xs" fill="#0F766E" x="668" y="973">3x 自由 Decode (新回复)</text>
+    <line x1="830" y1="948" x2="830" y2="990" stroke="#0D9488" stroke-width="2" />
+    <text class="mono-xs" fill="#0F766E" x="834" y="959">&lt;eos&gt;</text>
+    
+    <rect class="blk-sleep" x="834" y="951" width="384" height="36" />
+    <text class="txt-sm" x="960" y="973">GPU 彻底休眠 (等待下一个事件)</text>
+
+    
+    
+    <rect class="blk-kv-u" x="180" y="1008" width="32.5" height="32" />
+    <text class="mono-xs" fill="#1D4ED8" x="186" y="1028">Init</text>
+    
+    <rect class="blk-kv-commit" x="212.5" y="1008" width="110.5" height="32" />
+    <text class="mono-xs" fill="#3730A3" x="220" y="1022">已播保留 KV</text>
+    <text class="mono-xs" fill="#4F46E5" x="234" y="1034">(510ms)</text>
+    
+    <rect class="blk-kv-trunc" x="323" y="1008" width="149.5" height="32" />
+    <line x1="327" y1="1024" x2="468" y2="1024" stroke="#E11D48" stroke-width="1.3" />
+    <text class="mono-xs" fill="#BE123C" x="335" y="1021">回滚丢弃未播后缀</text>
+    <text class="mono-xs" fill="#BE123C" x="366" y="1035">(690ms)</text>
+    
+    <line x1="323" y1="1003" x2="323" y2="1044" stroke="#E11D48" stroke-width="2.2" />
+    
+    <rect class="blk-in-barge" x="602.5" y="1008" width="32.5" height="32" />
+    <text class="mono-xs" fill="#BE123C" x="608" y="1028">U*</text>
+    <rect class="blk-dec-new" x="635" y="1008" width="195" height="32" />
+    <text class="mono-xs" fill="#0F766E" x="668" y="1028">新回复 KV (接在 510ms 后)</text>
+
+    
+    
+    <rect class="blk-spk" x="264.5" y="1062" width="331.5" height="32" />
+    <text class="mono-xs" fill="#065F46" x="348" y="1082">1x 慢播旧回复 (已播 510ms)</text>
+    
+    <rect class="blk-spk-ghost" x="596" y="1062" width="448" height="32" />
+    <text class="txt-sm" x="760" y="1082">Flush 清空队列 (未播 690ms 作废)</text>
+    
+    <line x1="596" y1="1057" x2="596" y2="1098" stroke="#E11D48" stroke-width="2.4" />
+    
+    <rect class="blk-spk-new" x="687" y="1062" width="533" height="32" />
+    <text class="mono-xs" fill="#115E59" x="880" y="1082">1x 慢播新回复 (TTFA 140ms)</text>
+
+    
+    
+    <path class="lnk-amber" d="M472.5 987 L594 1060" marker-end="url(#arr-amber)" />
+    
+    <line class="lnk-red" x1="596" y1="882" x2="596" y2="948" marker-end="url(#arr-red)" />
+    <line class="lnk-red" x1="596" y1="987" x2="596" y2="1058" marker-end="url(#arr-red)" />
+    
+    <path class="lnk-red-dash" d="M594 1054 C540 1044, 410 1052, 326 1042" marker-end="url(#arr-red)" />
+    <text class="mono-xs" fill="#BE123C" x="454" y="1050">audio_end=510ms 回滚指针</text>
+    
+    <path class="lnk-in" d="M323 1005 C420 996, 540 996, 602 1006" marker-end="url(#arr-blue)" />
+    
+    <path class="lnk-out" d="M687 987 L687 1060" marker-end="url(#arr-green)" />
+  </g>
+
+  
+  
+  
+  <g id="barge-guide">
+    <line id="barge-line" x1="518" y1="142" x2="518" y2="1150" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="6 4" />
+    <rect id="barge-badge" x="468" y="118" width="100" height="22" rx="4" fill="#E11D48" />
+    <text id="barge-badge-txt" class="mono" fill="#FFFFFF" x="477" y="133">t_barge=520ms</text>
+  </g>
+
+  
+  
+  
+  <g id="playhead" opacity="0">
+    <line id="playhead-line" x1="180" y1="144" x2="180" y2="1150" stroke="#0F172A" stroke-width="1.8" />
+    <polygon id="playhead-head" points="174,140 186,140 180,149" fill="#0F172A" />
+    <rect id="playhead-pill" x="154" y="118" width="54" height="20" rx="4" fill="#0F172A" />
+    <text id="playhead-txt" class="mono-xs" fill="#FFFFFF" x="162" y="131">0 ms</text>
+  </g>
+
+  
+  <rect id="scrub-hit" x="180" y="116" width="1040" height="28" fill="transparent" style="cursor:ew-resize" />
+
+  
+  
+  
+  <rect class="panel" x="24" y="1162" width="1232" height="86" />
+  <text id="readout-title" class="sec-title" x="38" y="1184">三范式对比焦点 (当前快照 t_barge = 520 ms · 浏览器中可点击顶部时间尺任意毫秒进行三泳道截面解剖):</text>
+  <text id="readout-1" class="txt" x="38" y="1205">• Chunk Interleaving: 520ms 打断被迫在输入缓冲苦等 280ms 才等到 800ms 时钟沿触发 Prefill, GPU 有 59% 时间空转于 Idle 气泡.</text>
+  <text id="readout-2" class="txt" x="38" y="1222">• Sync Channel Fusion: 560ms 即被下一帧 u7 拉入主干 (68ms 响应), 算力最平稳, 但 560-720ms 面临 u_k 与未刹停 a_{k-1} 叠加污染风险.</text>
+  <text id="readout-3" class="txt" x="38" y="1239">• Async Autoregressive: GPU 450ms 已全速写完 1200ms 回复并休眠; 640ms 门控中断后立刻 Flush 喇叭并精准回滚 690ms 未播 KV, 再做句中 Prefill.</text>
+
+  
+  <g id="tooltip" opacity="0" pointer-events="none">
+    <rect id="tt-bg" x="0" y="0" width="270" height="58" rx="6" fill="#0F172A" fill-opacity="0.94" stroke="#475569" />
+    <text id="tt-t1" class="mono" fill="#F8FAFC" x="10" y="18"></text>
+    <text id="tt-t2" class="txt-sm" fill="#CBD5E1" x="10" y="35"></text>
+    <text id="tt-t3" class="txt-sm" fill="#93C5FD" x="10" y="50"></text>
+  </g>
+
+  
+  
+  
+  <script type="application/ecmascript">
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.getElementById("root-svg");
+    if (!svg || typeof document.createElementNS !== "function") return;
+
+    // Activate Interactive Badge
+    var modePill = document.getElementById("mode-pill");
+    var modeDot = document.getElementById("mode-dot");
+    var modeTxt = document.getElementById("mode-text");
+    modePill.setAttribute("fill", "#ECFDF5");
+    modePill.setAttribute("stroke", "#6EE7B7");
+    modeDot.setAttribute("fill", "#10B981");
+    modeTxt.setAttribute("fill", "#047857");
+    modeTxt.textContent = "交互模式已激活 · 拖动滑块/时间尺";
+
+    var X0 = 180, X1 = 1220, TMAX = 1600, SC = 0.65;
+    var tx = function (ms) { return X0 + ms * SC; };
+    var tw = function (ms) { return Math.max(0, ms * SC); };
+    var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+    var state = {
+      bargeIn: true,
+      tBarge: 520,
+      tNow: null,
+      playing: false,
+      rafId: null,
+      lastTs: 0
+    };
+
+    function el(tag, attrs, text) {
+      var n = document.createElementNS(NS, tag);
+      if (attrs) {
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+      }
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+
+    function clear(node) {
+      while (node.firstChild) node.removeChild(node.firstChild);
+    }
+
+    function toSvgPoint(evt) {
+      var pt = svg.createSVGPoint();
+      pt.x = evt.clientX;
+      pt.y = evt.clientY;
+      var ctm = svg.getScreenCTM();
+      return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 0, y: 0 };
+    }
+
+    // Tooltip helpers
+    var tt = document.getElementById("tooltip");
+    var ttBg = document.getElementById("tt-bg");
+    var tt1 = document.getElementById("tt-t1");
+    var tt2 = document.getElementById("tt-t2");
+    var tt3 = document.getElementById("tt-t3");
+
+    function bindTip(node, l1, l2, l3) {
+      node.classList.add("hoverable");
+      node.addEventListener("pointerenter", function (e) {
+        tt1.textContent = l1;
+        tt2.textContent = l2 || "";
+        tt3.textContent = l3 || "";
+        var w = Math.max(l1.length * 7.2, (l2 || "").length * 6.5, (l3 || "").length * 6.5) + 28;
+        w = clamp(w, 220, 420);
+        ttBg.setAttribute("width", w);
+        tt.setAttribute("opacity", "1");
+        moveTip(e, w);
+      });
+      node.addEventListener("pointermove", function (e) {
+        moveTip(e, parseFloat(ttBg.getAttribute("width")));
+      });
+      node.addEventListener("pointerleave", function () {
+        tt.setAttribute("opacity", "0");
+      });
+    }
+
+    function moveTip(e, w) {
+      var p = toSvgPoint(e);
+      var x = p.x + 14;
+      var y = p.y - 68;
+      if (x + w &gt; 1265) x = p.x - w - 14;
+      if (y &lt; 10) y = p.y + 18;
+      tt.setAttribute("transform", "translate(" + x + "," + y + ")");
+    }
+
+    // -----------------------------------------------------------------
+    // PANEL 1: CHUNK INTERLEAVING (DT = 400ms)
+    // -----------------------------------------------------------------
+    function renderChunk() {
+      var g = document.getElementById("dyn-chunk");
+      clear(g);
+      var DT = 400, PF = 45, DEC = 120;
+      var bi = state.bargeIn;
+      var tb = state.tBarge;
+      var tNext = bi ? (Math.floor(tb / DT) + 1) * DT : 99999;
+      var waitMs = bi ? (tNext - tb) : 0;
+      var latMs = bi ? (waitMs + PF) : 0;
+
+      // Update KPIs
+      document.getElementById("kpi-chunk-lat").textContent = bi ? ("打断感知: " + latMs + " ms") : "打断感知: N/A (无打断)";
+      document.getElementById("kpi-chunk-note").textContent = bi ? ("等待时钟沿: " + waitMs + " ms") : "每周期空转气泡: 235 ms";
+
+      // Clock waveform
+      var d = "M180 218";
+      for (var t = 0; t &lt;= TMAX; t += DT) {
+        var x = tx(t);
+        d += " L" + x + " 218 L" + x + " 200";
+        if (t &lt; TMAX) d += " L" + (x + 8) + " 200 L" + (x + 8) + " 218";
+      }
+      g.appendChild(el("path", { d: d, fill: "none", stroke: "#64748B", "stroke-width": 1.6 }));
+
+      for (var k = 0; k &lt; 4; k++) {
+        var tk = k * DT;
+        var isHit = bi &amp;&amp; tk === tNext;
+        g.appendChild(el("text", {
+          class: "mono-xs",
+          fill: isHit ? "#BE123C" : "#475569",
+          x: tx(tk) + 12,
+          y: 212
+        }, isHit ? ("Tick " + k + " (" + tk + "ms · 捕获打断)") : ("Tick " + k + " (" + tk + "ms)")));
+
+        g.appendChild(el("line", {
+          class: isHit ? "lnk-red-dash" : "lnk-clk",
+          x1: tx(tk), y1: 226, x2: tx(tk), y2: 280,
+          "marker-end": isHit ? "url(#arr-red)" : "url(#arr-slate)"
+        }));
+
+        // Input acquisition window [tk, tk+DT]
+        var inRect = el("rect", { class: "blk-in-sil", x: tx(tk), y: 238, width: tw(DT) - 4, height: 30 });
+        g.appendChild(inRect);
+        g.appendChild(el("text", { class: "txt-sm", x: tx(tk) + 56, y: 257 }, "U" + (k + 1) + " 采集窗 (静音驱动包)"));
+      }
+
+      // Overlay Barge-in speech block in Input lane
+      if (bi) {
+        var bEnd = Math.min(TMAX, tb + 260);
+        var bRect = el("rect", { class: "blk-in-barge", x: tx(tb), y: 238, width: tw(bEnd - tb), height: 30 });
+        bindTip(bRect, "用户打断语音 [" + tb + " - " + bEnd + " ms]", "被锁在当前 400ms 采集窗内, 无法立即唤醒 GPU", "被迫等待 " + waitMs + "ms 直到 " + tNext + "ms 时钟沿");
+        g.appendChild(bRect);
+        g.appendChild(el("text", { class: "mono-xs", fill: "#BE123C", x: tx(tb) + 6, y: 257 }, "打断语音 (等待 " + waitMs + "ms)"));
+        if (tNext &lt;= TMAX) {
+          g.appendChild(el("path", {
+            class: "lnk-red-dash",
+            d: "M" + tx(tb) + " 268 L" + tx(tb) + " 276 L" + (tx(tNext) - 3) + " 276 L" + (tx(tNext) - 3) + " 285",
+            "marker-end": "url(#arr-red)"
+          }));
+        }
+      }
+
+      // KV baseline
+      g.appendChild(el("line", { x1: X0, y1: 357, x2: X1 - 2, y2: 357, stroke: "#CBD5E1", "stroke-width": 1.2 }));
+
+      // GPU Compute, KV Cache &amp; Speaker per chunk
+      for (var k = 0; k &lt; 4; k++) {
+        var tk = k * DT;
+        var isHit = bi &amp;&amp; tk === tNext;
+        var isAfter = bi &amp;&amp; tk &gt;= tNext;
+
+        var pf = el("rect", { class: isHit ? "blk-pf-barge" : "blk-pf", x: tx(tk), y: 287, width: tw(PF), height: 36 });
+        bindTip(pf, (isHit ? "打断增量 Prefill" : "常规增量 Prefill") + " [" + tk + "-" + (tk + PF) + "ms]", "读取本切片音频/视频/静音占位特征", isHit ? "捕获打断并触发切换" : "即便静音也必须跑一轮小 Prefill");
+        g.appendChild(pf);
+        g.appendChild(el("text", { class: "mono-xs", fill: isHit ? "#1E3A8A" : "#1D4ED8", x: tx(tk) + (isHit ? 5 : 8), y: 309 }, isHit ? "PF*" : "PF"));
+
+        var dec = el("rect", { class: isAfter ? "blk-dec-new" : "blk-dec", x: tx(tk + PF), y: 287, width: tw(DEC), height: 36 });
+        bindTip(dec, (isAfter ? "新回复短 Decode" : "切片短 Decode") + " [" + (tk + PF) + "-" + (tk + PF + DEC) + "ms]", "生成本 400ms 切片配额, 到达上限吐出 &lt;chunk_eos&gt;", "耗时 120ms, 之后强制交出执行权");
+        g.appendChild(dec);
+        g.appendChild(el("text", { class: "mono-xs", fill: isAfter ? "#0F766E" : "#047857", x: tx(tk + PF) + 12, y: 309 }, isAfter ? ("新回复 A" + k + "*") : ("Decode A" + k)));
+
+        // chunk_eos bar
+        var eosX = tx(tk + PF + DEC);
+        g.appendChild(el("line", { x1: eosX, y1: 284, x2: eosX, y2: 326, stroke: "#D97706", "stroke-width": 2 }));
+        if (k &lt; 3) g.appendChild(el("text", { class: "mono-xs", fill: "#B45309", x: eosX + 3, y: 294 }, "eos"));
+
+        // Idle bubble
+        var idle = el("rect", { class: "blk-idle", x: eosX + 4, y: 287, width: tw(DT - PF - DEC) - 6, height: 36 });
+        bindTip(idle, "GPU Idle 等待气泡 [" + (tk + PF + DEC) + "-" + (tk + DT) + "ms]", "吐出 &lt;chunk_eos&gt; 后 GPU 彻底空转 235ms", "Speculative Listening 正是利用这段气泡做静默草拟");
+        g.appendChild(idle);
+        g.appendChild(el("text", { class: "txt-sm", x: eosX + 32, y: 309 }, "Idle 气泡 (235ms)"));
+
+        // KV Cache pair
+        g.appendChild(el("rect", { class: isHit ? "blk-in-barge" : "blk-kv-u", x: tx(tk), y: 343, width: tw(PF), height: 28 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: isHit ? "#BE123C" : "#1D4ED8", x: tx(tk) + 6, y: 360 }, isHit ? ("U" + k + "*") : ("U" + k)));
+        g.appendChild(el("rect", { class: isAfter ? "blk-dec-new" : "blk-kv-a", x: tx(tk + PF), y: 343, width: tw(DEC), height: 28 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: isAfter ? "#0F766E" : "#047857", x: tx(tk + PF) + 28, y: 360 }, isAfter ? ("A" + k + "*") : ("A" + k)));
+
+        // Speaker chunk
+        var spkStart = tk + PF + DEC;
+        var spkEnd = Math.min(TMAX, spkStart + DT);
+        if (spkStart &lt; TMAX) {
+          var spk = el("rect", { class: isAfter ? "blk-spk-new" : "blk-spk", x: tx(spkStart), y: 392, width: tw(spkEnd - spkStart) - 2, height: 30 });
+          var stale = bi &amp;&amp; !isAfter &amp;&amp; spkEnd &gt; tb;
+          bindTip(spk, "Speaker 播放 " + (isAfter ? ("A" + k + "*") : ("A" + k)) + " [" + spkStart + "-" + spkEnd + "ms]", stale ? "用户已打断但旧切片仍未切走 (时钟量化滞后)" : "按 400ms 切片顺序拼接播放", "由上一个 Decode 结束沿触发");
+          g.appendChild(spk);
+          if (tw(spkEnd - spkStart) &gt; 95) {
+            g.appendChild(el("text", { class: "mono-xs", fill: isAfter ? "#115E59" : "#065F46", x: tx(spkStart) + 38, y: 411 }, isAfter ? ("播放新回复 A" + k + "*") : (stale ? ("A" + k + " 续播 (打断未生效)") : ("播放 A" + k + " (400ms)"))));
+          }
+          if (k &lt; 3) {
+            g.appendChild(el("line", { class: "lnk-out", x1: eosX, y1: 323, x2: eosX, y2: 390, "marker-end": "url(#arr-green)" }));
+          }
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // PANEL 2: SYNC CHANNEL FUSION (DT = 80ms)
+    // -----------------------------------------------------------------
+    function renderSync() {
+      var g = document.getElementById("dyn-sync");
+      clear(g);
+      var DT = 80, STEP = 28;
+      var bi = state.bargeIn;
+      var tb = state.tBarge;
+      var tReact = bi ? (Math.floor(tb / DT) + 1) * DT : 99999;
+      var kReact = Math.round(tReact / DT);
+      var latMs = bi ? ((tReact - tb) + STEP) : 0;
+
+      document.getElementById("kpi-sync-lat").textContent = bi ? ("打断感知: " + latMs + " ms") : "打断感知: N/A (无打断)";
+      document.getElementById("kpi-sync-note").textContent = bi ? "双流重叠干扰窗: 160ms" : "单帧延迟: 80ms 极均匀";
+
+      // 80ms dense clock
+      var d = "M180 550";
+      for (var k = 0; k &lt; 20; k++) {
+        var x = tx(k * DT);
+        d += " L" + x + " 550 L" + x + " 532 L" + (x + 5) + " 532 L" + (x + 5) + " 550";
+      }
+      d += " L1220 550";
+      g.appendChild(el("path", { d: d, fill: "none", stroke: "#6366F1", "stroke-width": 1.3 }));
+      g.appendChild(el("text", { class: "mono-xs", fill: "#4338CA", x: 190, y: 544 }, "每 80ms 均匀节拍 (12.5Hz 锁步推进, 极易做静态 CUDA Graph)"));
+
+      // Input strip
+      if (bi) {
+        var bEnd = Math.min(TMAX, tb + 260);
+        g.appendChild(el("rect", { class: "blk-in-sil", x: X0, y: 571, width: tw(tb), height: 28 }));
+        g.appendChild(el("rect", { class: "blk-in-barge", x: tx(tb), y: 571, width: tw(bEnd - tb), height: 28 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#BE123C", x: tx(tb) + 16, y: 589 }, "打断帧 u" + kReact + "..u" + (kReact + 2)));
+        if (bEnd &lt; TMAX) g.appendChild(el("rect", { class: "blk-in-sil", x: tx(bEnd), y: 571, width: tw(TMAX - bEnd), height: 28 }));
+      } else {
+        g.appendChild(el("rect", { class: "blk-in-sil", x: X0, y: 571, width: X1 - X0, height: 28 }));
+        g.appendChild(el("text", { class: "txt-sm", x: 560, y: 589 }, "持续静音/环境声输入帧 u0..u19 (每帧 80ms 锁步喂入)"));
+      }
+
+      // Overlap highlight background
+      if (bi &amp;&amp; tReact &lt; TMAX) {
+        var ovW = tw(Math.min(TMAX, tReact + 160) - tReact);
+        var ov = el("rect", { class: "blk-overlap", x: tx(tReact) - 3, y: 616, width: ovW, height: 42 });
+        bindTip(ov, "双流重叠干扰窗口 [" + tReact + "-" + Math.min(TMAX, tReact + 160) + "ms]", "新输入 u_k 与未刹停的 a_{k-1} 直接叠加在同一输入层", "如果未能首帧刹停, 易导致上下文污染 (Context Corruption)");
+        g.appendChild(ov);
+      }
+
+      // 20 Fused Steps + Zipper Arrows
+      for (var k = 0; k &lt; 20; k++) {
+        var tk = k * DT;
+        var isOv = bi &amp;&amp; (k === kReact || k === kReact + 1);
+        var isNew = bi &amp;&amp; k &gt;= kReact + 2;
+        var cls = isOv ? "blk-in-barge" : (isNew ? "blk-dec-new" : "blk-fused");
+        var col = isOv ? "#BE123C" : (isNew ? "#0F766E" : "#3730A3");
+
+        var st = el("rect", { class: cls, x: tx(tk), y: 622, width: tw(STEP), height: 32 });
+        bindTip(st, "Fused Step S" + k + " [" + tk + "-" + (tk + STEP) + "ms]", "输入 = Fuse(u_" + k + ", a_" + (k - 1) + "), 耗时 28ms", isOv ? "处于打断重叠窗口 (双流直接相加/拼接)" : "单步同时推进听与说, 无 Prefill 尖峰");
+        g.appendChild(st);
+        g.appendChild(el("text", { class: "mono-xs", fill: col, x: tx(tk) + (k &lt; 10 ? 3 : 2), y: 641 }, k &lt; 10 ? ("S" + k) : String(k)));
+
+        // Loop arrow from k-1 -&gt; k
+        if (k &gt; 0) {
+          var prevEnd = tx((k - 1) * DT + STEP);
+          var isRedLoop = bi &amp;&amp; k === kReact + 1;
+          g.appendChild(el("path", {
+            class: isRedLoop ? "lnk-red" : "lnk-loop",
+            d: "M" + prevEnd + " 638 L" + (tx(tk) - 3) + " 638",
+            "marker-end": isRedLoop ? "url(#arr-red)" : "url(#arr-indigo)"
+          }));
+        }
+        // Downward input injection arrow (every 2nd frame + barge frames for crispness)
+        if (k % 2 === 0 || isOv) {
+          g.appendChild(el("line", {
+            class: isOv ? "lnk-red" : "lnk-in",
+            x1: tx(tk) + 9, y1: 599, x2: tx(tk) + 9, y2: 619,
+            "marker-end": isOv ? "url(#arr-red)" : "url(#arr-blue)"
+          }));
+        }
+      }
+
+      // KV Cache &amp; Speaker
+      if (bi &amp;&amp; tReact &lt; TMAX) {
+        var ovEnd = Math.min(TMAX, tReact + 160);
+        g.appendChild(el("rect", { class: "blk-kv-commit", x: X0, y: 675, width: tw(tReact), height: 28 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#3730A3", x: X0 + 24, y: 693 }, "融合单轨 [u0+a-1]..[u" + (kReact - 1) + "]"));
+        g.appendChild(el("rect", { class: "blk-overlap", x: tx(tReact), y: 675, width: tw(ovEnd - tReact), height: 28 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#92400E", x: tx(tReact) + 10, y: 693 }, "重叠叠加槽"));
+        if (ovEnd &lt; TMAX) {
+          g.appendChild(el("rect", { class: "blk-dec-new", x: tx(ovEnd), y: 675, width: tw(TMAX - ovEnd) - 2, height: 28 }));
+          g.appendChild(el("text", { class: "mono-xs", fill: "#0F766E", x: tx(ovEnd) + 28, y: 693 }, "转向后融合单轨 (序列密度减半)"));
+        }
+
+        // Speaker
+        var sp0 = STEP;
+        var spOv0 = Math.min(TMAX, tReact + STEP);
+        var spOv1 = Math.min(TMAX, ovEnd + STEP);
+        g.appendChild(el("rect", { class: "blk-spk", x: tx(sp0), y: 724, width: tw(spOv0 - sp0), height: 30 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#065F46", x: tx(sp0) + 28, y: 743 }, "80ms 流式出声 (极低延迟)"));
+        if (spOv1 &gt; spOv0) {
+          g.appendChild(el("rect", { class: "blk-overlap", x: tx(spOv0), y: 724, width: tw(spOv1 - spOv0), height: 30 }));
+          g.appendChild(el("text", { class: "mono-xs", fill: "#92400E", x: tx(spOv0) + 16, y: 743 }, "减速/刹停"));
+        }
+        if (spOv1 &lt; TMAX) {
+          g.appendChild(el("rect", { class: "blk-spk-new", x: tx(spOv1), y: 724, width: tw(TMAX - spOv1) - 2, height: 30 }));
+          g.appendChild(el("text", { class: "mono-xs", fill: "#115E59", x: tx(spOv1) + 28, y: 743 }, "新意图出声 (" + latMs + "ms 响应)"));
+        }
+        g.appendChild(el("line", { class: "lnk-red", x1: tx(spOv0), y1: 654, x2: tx(spOv0), y2: 721, "marker-end": "url(#arr-red)" }));
+      } else {
+        g.appendChild(el("rect", { class: "blk-kv-commit", x: X0, y: 675, width: X1 - X0 - 2, height: 28 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#3730A3", x: 520, y: 693 }, "紧凑融合单轨 KV [u0+a-1] .. [u19+a18] (无打断连续推进)"));
+        g.appendChild(el("rect", { class: "blk-spk", x: tx(STEP), y: 724, width: tw(TMAX - STEP) - 2, height: 30 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#065F46", x: 540, y: 743 }, "80ms 流式连续出声 a0..a19 (算力与延迟曲线最平稳)"));
+      }
+      g.appendChild(el("line", { class: "lnk-out", x1: tx(STEP), y1: 654, x2: tx(STEP), y2: 721, "marker-end": "url(#arr-green)" }));
+    }
+
+    // -----------------------------------------------------------------
+    // PANEL 3: ASYNC AUTOREGRESSIVE (160ms Gate + 3x Free Decode + Rollback)
+    // -----------------------------------------------------------------
+    function renderAsync() {
+      var g = document.getElementById("dyn-async");
+      clear(g);
+      var PF = 50, DEC_END_FULL = 450, SPK_START = 130, RB = 10, GATE = 160;
+      var bi = state.bargeIn;
+      var tb = state.tBarge;
+      var tDetect = bi ? (Math.floor(tb / GATE) + 1) * GATE : 99999;
+      var dec1End = bi ? Math.min(DEC_END_FULL, tDetect) : DEC_END_FULL;
+      var genMs = (dec1End - PF) * 3; // 3x speed
+      var spk1EndFull = SPK_START + genMs; // 1330ms if uninterrupted
+      var playedMs = bi ? clamp(tDetect - SPK_START, 0, genMs) : genMs;
+      var unplayedMs = Math.max(0, genMs - playedMs);
+      var flushLat = bi ? (tDetect - tb) : 0;
+      var recomputeLat = bi ? (flushLat + RB + PF) : 0;
+
+      // Update KPIs
+      document.getElementById("kpi-async-lat").textContent = bi ? ("Flush " + flushLat + "ms / 重算 " + recomputeLat + "ms") : "无打断: 450ms 后 GPU 休眠";
+      document.getElementById("kpi-async-rb").textContent = bi ? ("回滚丢弃: " + unplayedMs + " ms 未播KV") : "未播超前队列: 正常消化";
+
+      // Event Gate baseline
+      g.appendChild(el("line", { x1: X0, y1: 876, x2: X1, y2: 876, stroke: "#94A3B8", "stroke-width": 1.4 }));
+      g.appendChild(el("text", { class: "mono-xs", fill: "#64748B", x: 205, y: 871 }, "静音/附和期间零主干唤醒 (仅 2.39MB 语义头监听)"));
+
+      // Input Init
+      g.appendChild(el("rect", { class: "blk-pf", x: X0, y: 903, width: tw(PF), height: 28 }));
+      g.appendChild(el("text", { class: "mono-xs", fill: "#1D4ED8", x: X0 + 5, y: 921 }, "Init"));
+
+      // GPU Init Prefill + 3x Free Decode
+      var pf0 = el("rect", { class: "blk-pf", x: X0, y: 951, width: tw(PF), height: 36 });
+      bindTip(pf0, "初始 Prefill [0-50ms]", "编码初始提问并启动自由自回归", "此后 GPU 脱离物理播报时钟全速运行");
+      g.appendChild(pf0);
+      g.appendChild(el("text", { class: "mono-xs", fill: "#1D4ED8", x: X0 + 8, y: 973 }, "PF"));
+
+      var dec1 = el("rect", { class: "blk-dec", x: tx(PF), y: 951, width: tw(dec1End - PF), height: 36 });
+      bindTip(dec1, "3x 自由全速 Decode [" + PF + "-" + dec1End + "ms]", "产出 " + genMs + "ms 语音内容 (速率远超 1x 喇叭)", dec1End &lt; DEC_END_FULL ? "在抵达 &lt;eos&gt; 前被中途打断中止" : "触达自然 &lt;eos&gt; 后立即进入深度休眠");
+      g.appendChild(dec1);
+      if (tw(dec1End - PF) &gt; 120) {
+        g.appendChild(el("text", { class: "mono-xs", fill: "#047857", x: tx(PF) + 22, y: 973 }, "3x 自由全速 Decode (" + genMs + "ms 语音)"));
+      } else {
+        g.appendChild(el("text", { class: "mono-xs", fill: "#047857", x: tx(PF) + 8, y: 973 }, "3x Decode"));
+      }
+
+      if (dec1End === DEC_END_FULL) {
+        g.appendChild(el("line", { x1: tx(DEC_END_FULL), y1: 948, x2: tx(DEC_END_FULL), y2: 990, stroke: "#059669", "stroke-width": 2 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#047857", x: tx(DEC_END_FULL) + 4, y: 959 }, "&lt;eos&gt;"));
+      }
+
+      // KV Init
+      g.appendChild(el("rect", { class: "blk-kv-u", x: X0, y: 1008, width: tw(PF), height: 32 }));
+      g.appendChild(el("text", { class: "mono-xs", fill: "#1D4ED8", x: X0 + 5, y: 1028 }, "Init"));
+
+      if (!bi) {
+        // Sleep from 450 to 1600
+        g.appendChild(el("rect", { class: "blk-sleep", x: tx(DEC_END_FULL) + 4, y: 951, width: tw(TMAX - DEC_END_FULL) - 6, height: 36 }));
+        g.appendChild(el("text", { class: "txt-sm", x: tx(DEC_END_FULL) + 240, y: 973 }, "GPU 彻底休眠 (450-1600ms 零算力消耗)"));
+        // KV fully committed
+        g.appendChild(el("rect", { class: "blk-kv-commit", x: tx(PF), y: 1008, width: tw(DEC_END_FULL - PF), height: 32 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#3730A3", x: tx(PF) + 48, y: 1028 }, "全部已生成 KV (随 1x 播放逐步提交完毕)"));
+        // Speaker 130..1330
+        g.appendChild(el("rect", { class: "blk-spk", x: tx(SPK_START), y: 1062, width: tw(genMs), height: 32 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#065F46", x: tx(SPK_START) + 270, y: 1082 }, "1x 慢播完整回复 (130 - 1330 ms, 零打断)"));
+        g.appendChild(el("path", { class: "lnk-amber", d: "M" + tx(DEC_END_FULL) + " 987 L" + tx(spk1EndFull) + " 1060", "marker-end": "url(#arr-amber)" }));
+        return;
+      }
+
+      // ---- Barge-in Active Path ----
+      var bEnd = Math.min(TMAX, tb + 260);
+      var bIn = el("rect", { class: "blk-in-barge", x: tx(tb), y: 903, width: tw(bEnd - tb), height: 28 });
+      bindTip(bIn, "用户打断语音 [" + tb + "-" + bEnd + "ms]", "由 160ms 轻量语义双工头独立捕获", "在 " + tDetect + "ms 判定为真打断 (Switch) 并触发硬件级中断");
+      g.appendChild(bIn);
+      g.appendChild(el("text", { class: "mono-xs", fill: "#BE123C", x: tx(tb) + 14, y: 921 }, "真打断语音 (" + tb + "-" + bEnd + "ms)"));
+
+      // Event Pulse at tDetect
+      var xd = tx(tDetect);
+      g.appendChild(el("path", { d: "M" + (xd - 4) + " 876 L" + xd + " 860 L" + (xd + 4) + " 876", fill: "#E11D48", stroke: "#BE123C", "stroke-width": 1.4 }));
+      g.appendChild(el("rect", { x: xd + 8, y: 861, width: 162, height: 20, rx: 4, fill: "#FFE4E6", stroke: "#E11D48" }));
+      g.appendChild(el("text", { class: "mono-xs", fill: "#BE123C", x: xd + 15, y: 874 }, "Switch 中断 @ " + tDetect + "ms!"));
+
+      // Sleep gap if tDetect &gt; 450
+      if (tDetect &gt; DEC_END_FULL + 10) {
+        g.appendChild(el("rect", { class: "blk-sleep", x: tx(DEC_END_FULL) + 4, y: 951, width: tw(tDetect - DEC_END_FULL) - 6, height: 36 }));
+        if (tw(tDetect - DEC_END_FULL) &gt; 85) {
+          g.appendChild(el("text", { class: "txt-sm", x: tx(DEC_END_FULL) + 18, y: 973 }, "GPU 休眠"));
+        }
+      }
+
+      // Rollback + Mid-Prefill + New 3x Free Decode
+      var tPfStart = tDetect + RB;
+      var tPfEnd = Math.min(TMAX, tPfStart + PF);
+      var tNewDecEnd = Math.min(TMAX, tPfEnd + 300);
+
+      var rbBlk = el("rect", { x: xd, y: 951, width: tw(RB), height: 36, fill: "#E11D48", rx: 2 });
+      bindTip(rbBlk, "KV Cache 指针回滚 [" + tDetect + "-" + tPfStart + "ms]", "按客户端 audio_end_ms=" + playedMs + "ms 截断未播后缀", "释放 " + unplayedMs + "ms 未播音频对应 KV 页, 耗时 &lt;10ms");
+      g.appendChild(rbBlk);
+
+      if (tPfEnd &gt; tPfStart) {
+        var pf2 = el("rect", { class: "blk-pf-barge", x: tx(tPfStart), y: 951, width: tw(tPfEnd - tPfStart), height: 36 });
+        bindTip(pf2, "句中增量 Prefill [" + tPfStart + "-" + tPfEnd + "ms]", "紧接在回滚后的已播点 (" + playedMs + "ms) 后注入 &lt;interrupted&gt; + U_barge", "保证模型精确知道自己刚才到底说到哪一个字");
+        g.appendChild(pf2);
+        g.appendChild(el("text", { class: "mono-xs", fill: "#1E3A8A", x: tx(tPfStart) + 5, y: 973 }, "PF*"));
+      }
+
+      if (tNewDecEnd &gt; tPfEnd) {
+        var dec2 = el("rect", { class: "blk-dec-new", x: tx(tPfEnd), y: 951, width: tw(tNewDecEnd - tPfEnd), height: 36 });
+        bindTip(dec2, "新回复 3x 自由全速 Decode [" + tPfEnd + "-" + tNewDecEnd + "ms]", "脱离时钟限制全速生成新回复", "完成后触达 &lt;eos&gt; 再次休眠");
+        g.appendChild(dec2);
+        if (tw(tNewDecEnd - tPfEnd) &gt; 105) {
+          g.appendChild(el("text", { class: "mono-xs", fill: "#0F766E", x: tx(tPfEnd) + 26, y: 973 }, "3x 自由 Decode (新回复)"));
+        }
+        if (tNewDecEnd &lt; TMAX) {
+          g.appendChild(el("line", { x1: tx(tNewDecEnd), y1: 948, x2: tx(tNewDecEnd), y2: 990, stroke: "#0D9488", "stroke-width": 2 }));
+          g.appendChild(el("text", { class: "mono-xs", fill: "#0F766E", x: tx(tNewDecEnd) + 4, y: 959 }, "&lt;eos&gt;"));
+          g.appendChild(el("rect", { class: "blk-sleep", x: tx(tNewDecEnd) + 4, y: 951, width: tw(TMAX - tNewDecEnd) - 6, height: 36 }));
+          if (tw(TMAX - tNewDecEnd) &gt; 130) {
+            g.appendChild(el("text", { class: "txt-sm", x: tx(tNewDecEnd) + 48, y: 973 }, "GPU 再次休眠 (0 FLOP)"));
+          }
+        }
+      }
+
+      // KV Transactional Split inside [PF..dec1End]
+      var ratio = genMs &gt; 0 ? (playedMs / genMs) : 0;
+      var commitEndMs = PF + (dec1End - PF) * ratio;
+      var xCommit = tx(commitEndMs);
+
+      if (commitEndMs &gt; PF) {
+        var kvC = el("rect", { class: "blk-kv-commit", x: tx(PF), y: 1008, width: tw(commitEndMs - PF), height: 32 });
+        bindTip(kvC, "已播提交区 KV (Committed)", "对应喇叭真实播出的 " + playedMs + "ms 语音内容", "打断后完整保留, 无需重算");
+        g.appendChild(kvC);
+        if (tw(commitEndMs - PF) &gt; 64) {
+          g.appendChild(el("text", { class: "mono-xs", fill: "#3730A3", x: tx(PF) + 6, y: 1028 }, "已播 " + playedMs + "ms"));
+        }
+      }
+      if (dec1End &gt; commitEndMs + 1) {
+        var kvT = el("rect", { class: "blk-kv-trunc", x: xCommit, y: 1008, width: tw(dec1End - commitEndMs), height: 32 });
+        bindTip(kvT, "超前未播区 -&gt; 回滚丢弃 KV (Truncated)", "GPU 3x 超前生成但喇叭尚未播出的 " + unplayedMs + "ms 后缀", "通过 PagedAttention / Radix Tree 尾指针毫秒级释放");
+        g.appendChild(kvT);
+        g.appendChild(el("line", { x1: xCommit + 3, y1: 1024, x2: tx(dec1End) - 3, y2: 1024, stroke: "#E11D48", "stroke-width": 1.3 }));
+        if (tw(dec1End - commitEndMs) &gt; 74) {
+          g.appendChild(el("text", { class: "mono-xs", fill: "#BE123C", x: xCommit + 8, y: 1021 }, "回滚丢弃"));
+          g.appendChild(el("text", { class: "mono-xs", fill: "#BE123C", x: xCommit + 8, y: 1035 }, "(" + unplayedMs + "ms)"));
+        }
+      }
+      g.appendChild(el("line", { x1: xCommit, y1: 1003, x2: xCommit, y2: 1044, stroke: "#E11D48", "stroke-width": 2.2 }));
+
+      // New KV appended logically after commit point
+      if (tPfEnd &gt; tPfStart) {
+        g.appendChild(el("rect", { class: "blk-in-barge", x: tx(tPfStart), y: 1008, width: tw(tPfEnd - tPfStart), height: 32 }));
+        g.appendChild(el("text", { class: "mono-xs", fill: "#BE123C", x: tx(tPfStart) + 6, y: 1028 }, "U*"));
+      }
+      if (tNewDecEnd &gt; tPfEnd) {
+        g.appendChild(el("rect", { class: "blk-dec-new", x: tx(tPfEnd), y: 1008, width: tw(tNewDecEnd - tPfEnd), height: 32 }));
+        if (tw(tNewDecEnd - tPfEnd) &gt; 95) {
+          g.appendChild(el("text", { class: "mono-xs", fill: "#0F766E", x: tx(tPfEnd) + 16, y: 1028 }, "新回复 KV (接已播点)"));
+        }
+      }
+
+      // Speaker Lane: Played + Instant Flush + Ghost Cancelled Tail + New Reply
+      var spk1ActualEnd = Math.min(tDetect, spk1EndFull);
+      if (spk1ActualEnd &gt; SPK_START) {
+        var spOld = el("rect", { class: "blk-spk", x: tx(SPK_START), y: 1062, width: tw(spk1ActualEnd - SPK_START), height: 32 });
+        bindTip(spOld, "1x 慢播旧回复 [" + SPK_START + "-" + spk1ActualEnd + "ms]", "在 " + tDetect + "ms 收到 Instant Flush 立即停声", "上报 audio_end_ms = " + playedMs + "ms 指导 KV 精准回滚");
+        g.appendChild(spOld);
+        if (tw(spk1ActualEnd - SPK_START) &gt; 95) {
+          g.appendChild(el("text", { class: "mono-xs", fill: "#065F46", x: tx(SPK_START) + 18, y: 1082 }, "1x 旧回复 (已播 " + playedMs + "ms)"));
+        }
+      }
+      if (spk1EndFull &gt; tDetect) {
+        var ghostEnd = Math.min(TMAX, spk1EndFull);
+        g.appendChild(el("rect", { class: "blk-spk-ghost", x: xd, y: 1062, width: tw(ghostEnd - tDetect), height: 32 }));
+      }
+      g.appendChild(el("line", { x1: xd, y1: 1057, x2: xd, y2: 1098, stroke: "#E11D48", "stroke-width": 2.4 }));
+
+      var tNewSpk = tPfEnd + 80;
+      if (tNewSpk &lt; TMAX) {
+        var spNew = el("rect", { class: "blk-spk-new", x: tx(tNewSpk), y: 1062, width: tw(TMAX - tNewSpk) - 2, height: 32 });
+        bindTip(spNew, "1x 慢播新回复 [" + tNewSpk + "-1600ms]", "旧播放缓冲已清空, 无缝切入新回答", "总重算首音延迟约 " + (tNewSpk - tb) + "ms");
+        g.appendChild(spNew);
+        if (tw(TMAX - tNewSpk) &gt; 105) {
+          g.appendChild(el("text", { class: "mono-xs", fill: "#115E59", x: tx(tNewSpk) + 24, y: 1082 }, "1x 慢播新回复 (队列已清空)"));
+        }
+        g.appendChild(el("path", { class: "lnk-out", d: "M" + tx(tNewSpk) + " 987 L" + tx(tNewSpk) + " 1060", "marker-end": "url(#arr-green)" }));
+      }
+
+      // Causal Links
+      g.appendChild(el("path", { class: "lnk-amber", d: "M" + tx(dec1End) + " 987 L" + xd + " 1060", "marker-end": "url(#arr-amber)" }));
+      g.appendChild(el("line", { class: "lnk-red", x1: xd, y1: 882, x2: xd, y2: 948, "marker-end": "url(#arr-red)" }));
+      g.appendChild(el("line", { class: "lnk-red", x1: xd, y1: 987, x2: xd, y2: 1058, "marker-end": "url(#arr-red)" }));
+      if (unplayedMs &gt; 0) {
+        var midX = (xd + xCommit) / 2;
+        g.appendChild(el("path", {
+          class: "lnk-red-dash",
+          d: "M" + (xd - 2) + " 1054 Q" + midX + " 1044 " + (xCommit + 3) + " 1042",
+          "marker-end": "url(#arr-red)"
+        }));
+      }
+      g.appendChild(el("path", {
+        class: "lnk-in",
+        d: "M" + xCommit + " 1005 Q" + ((xCommit + tx(tPfStart)) / 2) + " 994 " + tx(tPfStart) + " 1006",
+        "marker-end": "url(#arr-blue)"
+      }));
+    }
+
+    // -----------------------------------------------------------------
+    // GLOBAL BARGE GUIDE &amp; LIVE READOUT
+    // -----------------------------------------------------------------
+    function renderGuideAndReadout() {
+      var guide = document.getElementById("barge-guide");
+      var line = document.getElementById("barge-line");
+      var badge = document.getElementById("barge-badge");
+      var btxt = document.getElementById("barge-badge-txt");
+
+      if (state.bargeIn) {
+        guide.setAttribute("opacity", "1");
+        var x = tx(state.tBarge);
+        line.setAttribute("x1", x);
+        line.setAttribute("x2", x);
+        var bx = clamp(x - 50, 180, 1120);
+        badge.setAttribute("x", bx);
+        btxt.setAttribute("x", bx + 8);
+        btxt.textContent = "t_barge=" + state.tBarge + "ms";
+      } else {
+        guide.setAttribute("opacity", "0");
+      }
+
+      // Slider visual sync
+      var pct = (state.tBarge - 260) / (1040 - 260);
+      var sx = 308 + pct * 224;
+      document.getElementById("slider-fill").setAttribute("width", pct * 224);
+      document.getElementById("slider-thumb").setAttribute("cx", sx);
+      document.getElementById("slider-val").textContent = state.tBarge + " ms";
+
+      updateReadout();
+    }
+
+    function updateReadout() {
+      var rT = document.getElementById("readout-title");
+      var r1 = document.getElementById("readout-1");
+      var r2 = document.getElementById("readout-2");
+      var r3 = document.getElementById("readout-3");
+      var bi = state.bargeIn, tb = state.tBarge;
+
+      if (state.tNow === null) {
+        if (!bi) {
+          rT.textContent = "三范式对比焦点 (当前: 无打断纯回复场景 · 点击或拖动顶部时间尺可逐毫秒解剖):";
+          r1.textContent = "• Chunk Interleaving: 每 400ms 即使静音也必须触发一次 Prefill+短Decode, 吐出 &lt;chunk_eos&gt; 后 59% 时间空转.";
+          r2.textContent = "• Sync Channel Fusion: 每 80ms 锁步前向, 算力最均匀且首音最快, 但长静音期依然持续消耗 12.5Hz 主干算力.";
+          r3.textContent = "• Async Autoregressive: GPU 450ms 全速解完 1200ms 回复后彻底进入深度休眠 (0 FLOP), 喇叭按 1x 慢速消化队列.";
+        } else {
+          var tNext = (Math.floor(tb / 400) + 1) * 400;
+          var tReact = (Math.floor(tb / 80) + 1) * 80;
+          var tDetect = (Math.floor(tb / 160) + 1) * 160;
+          var dec1End = Math.min(450, tDetect);
+          var genMs = (dec1End - 50) * 3;
+          var playedMs = clamp(tDetect - 130, 0, genMs);
+          var unplayedMs = Math.max(0, genMs - playedMs);
+          rT.textContent = "三范式对比焦点 (当前快照 t_barge = " + tb + " ms · 拖动滑块跨过 400ms / 800ms 观察时钟量化跳变):";
+          r1.textContent = "• Chunk Interleaving: " + tb + "ms 打断被迫苦等 " + (tNext - tb) + "ms 直到 " + tNext + "ms 时钟沿才触发 Prefill (总感知延迟 " + (tNext - tb + 45) + "ms).";
+          r2.textContent = "• Sync Channel Fusion: " + tReact + "ms 即被下一帧拉入主干 (" + (tReact - tb + 28) + "ms 响应), 但在 " + tReact + "-" + Math.min(1600, tReact + 160) + "ms 存在双流叠加干扰窗口.";
+          r3.textContent = "• Async Autoregressive: " + tDetect + "ms 语义门控发出中断 -&gt; 喇叭 Flush 锁定 audio_end=" + playedMs + "ms -&gt; 精准回滚 " + unplayedMs + "ms 未播 KV -&gt; 句中 Prefill.";
+        }
+        return;
+      }
+
+      // Millisecond cross-section slice readout
+      var t = Math.round(state.tNow);
+      rT.textContent = "实时截面解剖 @ t_now = " + t + " ms (三范式在同一物理瞬间的精确状态):";
+
+      // 1. Chunk state at t
+      var remC = t % 400;
+      var kC = Math.floor(t / 400);
+      var tNextC = bi ? (Math.floor(tb / 400) + 1) * 400 : 99999;
+      var s1 = remC &lt; 45 ? ("GPU 正在执行 Chunk " + kC + " 增量 Prefill") : (remC &lt; 165 ? ("GPU 正在短 Decode A" + kC) : "GPU 处于 Idle 空转等待气泡 (已吐出 &lt;chunk_eos&gt;)");
+      if (bi &amp;&amp; t &gt;= tb &amp;&amp; t &lt; tNextC) s1 += " | 打断语音正滞留在输入缓冲等待 " + tNextC + "ms 时钟沿!";
+      r1.textContent = "• Chunk Interleaving: " + s1;
+
+      // 2. Sync state at t
+      var remS = t % 80;
+      var kS = Math.floor(t / 80);
+      var tReactS = bi ? (Math.floor(tb / 80) + 1) * 80 : 99999;
+      var s2 = remS &lt; 28 ? ("GPU 正在执行锁步前向 S" + kS + " (融合 u" + kS + " 与 a" + (kS - 1) + ")") : ("处于 80ms 帧间节拍余量, 等待下一帧 u" + (kS + 1));
+      if (bi &amp;&amp; t &gt;= tReactS &amp;&amp; t &lt; tReactS + 160) s2 += " | 警告: 正处于双流残差重叠干扰窗口!";
+      r2.textContent = "• Sync Channel Fusion: " + s2;
+
+      // 3. Async state at t
+      var tDet = bi ? (Math.floor(tb / 160) + 1) * 160 : 99999;
+      var dec1EndA = bi ? Math.min(450, tDet) : 450;
+      var s3 = "";
+      if (t &lt; 50) s3 = "GPU 执行初始 Prefill; 喇叭待命";
+      else if (t &lt; dec1EndA) s3 = "GPU 以 3x 全速自由 Decode (进度已远超 1x 喇叭, 持续写入超前未播 KV)";
+      else if (!bi || t &lt; tDet) s3 = "GPU 已触达 &lt;eos&gt; 彻底休眠 (0 FLOP), 喇叭按 1x 匀速慢播旧回复";
+      else if (t &lt; tDet + 10) s3 = "中断触发! 喇叭 Instant Flush + 按 audio_end_ms 毫秒级回滚未播 KV 后缀";
+      else if (t &lt; tDet + 60) s3 = "在已播提交点之后执行句中 Incremental Prefill (&lt;interrupted&gt; + U_barge)";
+      else if (t &lt; tDet + 360) s3 = "GPU 恢复 3x 自由全速 Decode 生成新回答, 随后送入已清空的播报队列";
+      else s3 = "新回复已写完 &lt;eos&gt;, GPU 再次进入休眠 (0 FLOP), 喇叭匀速播报新回复";
+      r3.textContent = "• Async Autoregressive: " + s3;
+    }
+
+    function setPlayhead(ms) {
+      var ph = document.getElementById("playhead");
+      if (ms === null) {
+        state.tNow = null;
+        ph.setAttribute("opacity", "0");
+      } else {
+        state.tNow = clamp(ms, 0, TMAX);
+        var x = tx(state.tNow);
+        ph.setAttribute("opacity", "1");
+        document.getElementById("playhead-line").setAttribute("x1", x);
+        document.getElementById("playhead-line").setAttribute("x2", x);
+        document.getElementById("playhead-head").setAttribute("points", (x - 6) + ",140 " + (x + 6) + ",140 " + x + ",149");
+        var px = clamp(x - 27, 180, 1166);
+        document.getElementById("playhead-pill").setAttribute("x", px);
+        document.getElementById("playhead-txt").setAttribute("x", px + 7);
+        document.getElementById("playhead-txt").textContent = Math.round(state.tNow) + " ms";
+      }
+      updateReadout();
+    }
+
+    function renderAll() {
+      renderChunk();
+      renderSync();
+      renderAsync();
+      renderGuideAndReadout();
+    }
+
+    // ---- Controls Wiring ----
+    document.getElementById("btn-barge").addEventListener("click", function () {
+      state.bargeIn = !state.bargeIn;
+      var bg = document.getElementById("btn-barge-bg");
+      var txt = document.getElementById("btn-barge-txt");
+      bg.setAttribute("class", state.bargeIn ? "btn-danger" : "btn");
+      txt.setAttribute("fill", state.bargeIn ? "#FFFFFF" : "#334155");
+      txt.textContent = state.bargeIn ? "Barge-in: ON" : "Barge-in: OFF";
+      renderAll();
+    });
+
+    // t_barge Slider Drag
+    var draggingSlider = false;
+    var sliderArea = document.getElementById("slider-area");
+    function updateSliderFromEvent(e) {
+      var p = toSvgPoint(e);
+      var pct = clamp((p.x - 308) / 224, 0, 1);
+      state.tBarge = Math.round((260 + pct * (1040 - 260)) / 10) * 10;
+      if (!state.bargeIn) {
+        state.bargeIn = true;
+        document.getElementById("btn-barge-bg").setAttribute("class", "btn-danger");
+        document.getElementById("btn-barge-txt").setAttribute("fill", "#FFFFFF");
+        document.getElementById("btn-barge-txt").textContent = "Barge-in: ON";
+      }
+      renderAll();
+    }
+    sliderArea.addEventListener("pointerdown", function (e) {
+      draggingSlider = true;
+      updateSliderFromEvent(e);
+    });
+
+    // Scrubber Drag on Time Ruler
+    var draggingScrub = false;
+    var scrubHit = document.getElementById("scrub-hit");
+    function updateScrubFromEvent(e) {
+      var p = toSvgPoint(e);
+      var ms = clamp((p.x - X0) / SC, 0, TMAX);
+      setPlayhead(ms);
+    }
+    scrubHit.addEventListener("pointerdown", function (e) {
+      stopPlay();
+      draggingScrub = true;
+      updateScrubFromEvent(e);
+    });
+
+    window.addEventListener("pointermove", function (e) {
+      if (draggingSlider) updateSliderFromEvent(e);
+      if (draggingScrub) updateScrubFromEvent(e);
+    });
+    window.addEventListener("pointerup", function () {
+      draggingSlider = false;
+      draggingScrub = false;
+    });
+
+    // Play / Pause / Reset
+    function stopPlay() {
+      state.playing = false;
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+      state.rafId = null;
+      document.getElementById("btn-play-bg").setAttribute("class", "btn");
+      document.getElementById("btn-play-txt").setAttribute("fill", "#0F172A");
+      document.getElementById("btn-play-txt").textContent = "▶ 扫频";
+    }
+
+    function stepAnim(ts) {
+      if (!state.playing) return;
+      if (!state.lastTs) state.lastTs = ts;
+      var dt = ts - state.lastTs;
+      state.lastTs = ts;
+      var next = (state.tNow === null ? 0 : state.tNow) + dt * 0.28; // ~5.7s full sweep
+      if (next &gt;= TMAX) {
+        setPlayhead(TMAX);
+        stopPlay();
+        return;
+      }
+      setPlayhead(next);
+      state.rafId = requestAnimationFrame(stepAnim);
+    }
+
+    document.getElementById("btn-play").addEventListener("click", function () {
+      if (state.playing) {
+        stopPlay();
+      } else {
+        state.playing = true;
+        if (state.tNow === null || state.tNow &gt;= TMAX - 5) setPlayhead(0);
+        state.lastTs = 0;
+        document.getElementById("btn-play-bg").setAttribute("class", "btn-active");
+        document.getElementById("btn-play-txt").setAttribute("fill", "#FFFFFF");
+        document.getElementById("btn-play-txt").textContent = "⏸ 暂停";
+        state.rafId = requestAnimationFrame(stepAnim);
+      }
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", function () {
+      stopPlay();
+      state.bargeIn = true;
+      state.tBarge = 520;
+      document.getElementById("btn-barge-bg").setAttribute("class", "btn-danger");
+      document.getElementById("btn-barge-txt").setAttribute("fill", "#FFFFFF");
+      document.getElementById("btn-barge-txt").textContent = "Barge-in: ON";
+      setPlayhead(null);
+      renderAll();
+    });
+
+    // Hydrate identical coordinates + bind tooltips
+    renderAll();
+  })();
+  </script>
+</svg>
