@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1130" viewBox="0 0 1280 1130" role="img" aria-labelledby="title desc">
+<title id="title">Three full-duplex inference patterns: schematic timing comparison</title><desc id="desc">Aligned timelines of chunk interleaving, synchronous channel fusion and asynchronous autoregressive generation, showing the same user correction and possible response changes. All timing is illustrative.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#617186"/></marker></defs>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="0.00" y="0.00" width="1280.00" height="1130.00" rx="10" fill="#eef3f8" stroke="none" stroke-width="1"/>
+<text x="38.00" y="34.00" font-size="30" font-weight="700" fill="#172b40" text-anchor="start" dominant-baseline="middle">Full-duplex inference architectures</text>
+<text x="38.00" y="68.00" font-size="16" font-weight="400" fill="#617186" text-anchor="start" dominant-baseline="middle">Same interaction, different clocks. Schematic timing only; not measured GPU traces.</text>
+<text x="1224.00" y="70.00" font-size="14" font-weight="600" fill="#617186" text-anchor="end" dominant-baseline="middle">Physical time</text>
+<line x1="213.00" y1="91.00" x2="1224.00" y2="91.00" stroke="#617186" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="213.00" y1="86.00" x2="213.00" y2="96.00" stroke="#617186" stroke-width="1"/>
+<text x="213.00" y="107.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">t0</text>
+<line x1="465.75" y1="86.00" x2="465.75" y2="96.00" stroke="#617186" stroke-width="1"/>
+<text x="465.75" y="107.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">t1</text>
+<line x1="718.50" y1="86.00" x2="718.50" y2="96.00" stroke="#617186" stroke-width="1"/>
+<text x="718.50" y="107.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">t2</text>
+<line x1="971.25" y1="86.00" x2="971.25" y2="96.00" stroke="#617186" stroke-width="1"/>
+<text x="971.25" y="107.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">t3</text>
+<line x1="1224.00" y1="86.00" x2="1224.00" y2="96.00" stroke="#617186" stroke-width="1"/>
+<text x="1224.00" y="107.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">t4</text>
+<rect x="26.00" y="124.00" width="1228.00" height="300.00" rx="13" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+<rect x="41.00" y="138.00" width="28.00" height="28.00" rx="7" fill="#172b40" stroke="none" stroke-width="1"/>
+<text x="55.00" y="152.00" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">A</text>
+<text x="81.00" y="152.00" font-size="22" font-weight="700" fill="#172b40" text-anchor="start" dominant-baseline="middle">Chunk Interleaving</text>
+<text x="1223.00" y="152.00" font-size="14" font-weight="500" fill="#617186" text-anchor="end" dominant-baseline="middle">Fixed chunks · variable-length decode</text>
+<rect x="213.00" y="186.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="202.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Clock / event</text>
+<rect x="213.00" y="226.00" width="1011.00" height="33.00" rx="3" fill="#fbfcfe" stroke="none" stroke-width="1"/>
+<text x="47.00" y="242.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">User input</text>
+<rect x="213.00" y="266.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="282.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Model compute</text>
+<rect x="213.00" y="306.00" width="1011.00" height="33.00" rx="3" fill="#fbfcfe" stroke="none" stroke-width="1"/>
+<text x="47.00" y="322.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Context update</text>
+<rect x="213.00" y="346.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="362.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Speaker output</text>
+<line x1="213.00" y1="181.00" x2="213.00" y2="379.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="465.75" y1="181.00" x2="465.75" y2="379.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="718.50" y1="181.00" x2="718.50" y2="379.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="971.25" y1="181.00" x2="971.25" y2="379.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="1224.00" y1="181.00" x2="1224.00" y2="379.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="662.89" y1="182.00" x2="662.89" y2="379.00" stroke="#bc4354" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="654.89" y="179.00" font-size="12" font-weight="700" fill="#bc4354" text-anchor="end" dominant-baseline="middle">barge-in</text>
+<text x="47.00" y="404.00" font-size="14" font-weight="500" fill="#172b40" text-anchor="start" dominant-baseline="middle">The next input chunk drives prefill and generation. EOC ends a chunk, not necessarily the reply.</text>
+<line x1="465.75" y1="189.00" x2="465.75" y2="206.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 461.75 206 L 465.75 212 L 469.75 206 Z" fill="#617186"/>
+<line x1="718.50" y1="189.00" x2="718.50" y2="206.00" stroke="#bc4354" stroke-width="1.6"/>
+<path d="M 714.50 206 L 718.50 212 L 722.50 206 Z" fill="#bc4354"/>
+<line x1="971.25" y1="189.00" x2="971.25" y2="206.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 967.25 206 L 971.25 212 L 975.25 206 Z" fill="#617186"/>
+<line x1="1224.00" y1="189.00" x2="1224.00" y2="206.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 1220.00 206 L 1224.00 212 L 1228.00 206 Z" fill="#617186"/>
+<text x="326.74" y="200.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">collect</text>
+<text x="844.88" y="200.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">fixed boundary</text>
+<rect x="215.00" y="229.00" width="248.75" height="25.00" rx="4" fill="#edf4fb" stroke="#a3c6df" stroke-width="1.2"/>
+<rect x="467.75" y="229.00" width="248.75" height="25.00" rx="4" fill="#edf4fb" stroke="#a3c6df" stroke-width="1.2"/>
+<rect x="720.50" y="229.00" width="248.75" height="25.00" rx="4" fill="#edf4fb" stroke="#a3c6df" stroke-width="1.2"/>
+<rect x="973.25" y="229.00" width="248.75" height="25.00" rx="4" fill="#edf4fb" stroke="#a3c6df" stroke-width="1.2"/>
+<path d="M 233.22 242 L 237.14 253.06 L 241.06 232.78 L 244.99 242.08 L 248.91 245.06 L 252.83 234.02 L 256.75 242.44 L 260.67 250.12 L 264.60 238.57 L 268.52 242.21 L 272.44 250.45 L 276.36 230.42 L 280.28 242.57 L 284.21 244.78 L 288.13 237.51 L 292.05 242.93 L 295.97 252.34 L 299.89 235.22 L 303.82 242.31 L 307.74 246.77 L 311.66 231.17 L 315.58 243.43 L 319.50 247.11 L 323.43 239.22 L 327.35 242.93 L 331.27 251.78 L 335.19 231.37 L 339.11 242.82 L 343.04 244.47 L 346.96 234.51 L 350.88 244.15 L 354.80 250.11 L 358.72 237.71 L 362.65 242.66 L 366.57 248.86 L 370.49 229.70 L 374.41 243.92 L 378.33 244.87 L 382.26 238.01 L 386.18 244.19 L 390.10 251.48 L 394.02 233.83 L 397.94 242.78 L 401.87 245.59 L 405.79 231.39 L 409.71 245.15 L 413.63 247.29 L 417.55 239.04 L 421.48 243.57 L 425.40 250.25 L 429.32 230.22 L 433.24 243.80 L 437.16 244.06 L 441.09 235.24 L 445.01 245.70 L 448.93 249.70 L 452.85 236.70 L 456.77 243.00 L 460.69 242" stroke="#2976a8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 662.89 242 L 666.90 253.06 L 670.91 232.78 L 674.92 242.08 L 678.93 245.06 L 682.94 234.02 L 686.95 242.44 L 690.96 250.12 L 694.97 238.57 L 698.98 242.21 L 702.99 250.45 L 707.00 230.42 L 711.00 242.57 L 715.01 244.78 L 719.02 237.51 L 723.03 242.93 L 727.04 252.34 L 731.05 235.22 L 735.06 242.31 L 739.07 246.77 L 743.08 231.17 L 747.09 243.43 L 751.10 247.11 L 755.11 239.22 L 759.11 242.93 L 763.12 251.78 L 767.13 231.37 L 771.14 242.82 L 775.15 244.47 L 779.16 242" stroke="#bc4354" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341.90" y="258.00" font-size="10" font-weight="500" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">initial request</text>
+<text x="728.61" y="258.00" font-size="10" font-weight="500" fill="#bc4354" text-anchor="middle" dominant-baseline="middle">correction</text>
+<rect x="467.75" y="269.00" width="36.44" height="25.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1.2"/>
+<text x="485.97" y="281.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">P</text>
+<rect x="508.19" y="269.00" width="86.99" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="551.69" y="281.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">Decode</text>
+<line x1="597.18" y1="267.00" x2="597.18" y2="297.00" stroke="#95621d" stroke-width="2"/>
+<text x="602.18" y="263.00" font-size="10" font-weight="700" fill="#95621d" text-anchor="start" dominant-baseline="middle">EOC</text>
+<rect x="604.24" y="269.00" width="109.74" height="25.00" rx="4" fill="#f9fafb" stroke="#95a3b5" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="659.10" y="281.50" font-size="13" font-weight="600" fill="#95a3b5" text-anchor="middle" dominant-baseline="middle">wait</text>
+<rect x="466.94" y="309.00" width="33.00" height="21.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1"/>
+<text x="483.44" y="319.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">U1</text>
+<rect x="535.18" y="309.00" width="33.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="551.68" y="319.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">A1</text>
+<rect x="585.18" y="309.00" width="24.00" height="21.00" rx="4" fill="#fff0d0" stroke="#95621d" stroke-width="1"/>
+<text x="597.18" y="319.50" font-size="12" font-weight="600" fill="#95621d" text-anchor="middle" dominant-baseline="middle">E</text>
+<rect x="720.50" y="269.00" width="36.44" height="25.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1.2"/>
+<text x="738.72" y="281.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">P</text>
+<rect x="760.94" y="269.00" width="86.99" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="804.43" y="281.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">Decode</text>
+<line x1="849.93" y1="267.00" x2="849.93" y2="297.00" stroke="#95621d" stroke-width="2"/>
+<text x="854.93" y="263.00" font-size="10" font-weight="700" fill="#95621d" text-anchor="start" dominant-baseline="middle">EOC</text>
+<rect x="856.99" y="269.00" width="109.74" height="25.00" rx="4" fill="#f9fafb" stroke="#95a3b5" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="911.85" y="281.50" font-size="13" font-weight="600" fill="#95a3b5" text-anchor="middle" dominant-baseline="middle">wait</text>
+<rect x="719.69" y="309.00" width="33.00" height="21.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1"/>
+<text x="736.19" y="319.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">U2</text>
+<rect x="787.93" y="309.00" width="33.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="804.43" y="319.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">A2</text>
+<rect x="837.93" y="309.00" width="24.00" height="21.00" rx="4" fill="#fff0d0" stroke="#95621d" stroke-width="1"/>
+<text x="849.93" y="319.50" font-size="12" font-weight="600" fill="#95621d" text-anchor="middle" dominant-baseline="middle">E</text>
+<rect x="973.25" y="269.00" width="36.44" height="25.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1.2"/>
+<text x="991.47" y="281.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">P</text>
+<rect x="1013.69" y="269.00" width="86.99" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="1057.18" y="281.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">Decode</text>
+<line x1="1102.68" y1="267.00" x2="1102.68" y2="297.00" stroke="#95621d" stroke-width="2"/>
+<text x="1107.68" y="263.00" font-size="10" font-weight="700" fill="#95621d" text-anchor="start" dominant-baseline="middle">EOC</text>
+<rect x="1109.74" y="269.00" width="109.74" height="25.00" rx="4" fill="#f9fafb" stroke="#95a3b5" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1164.60" y="281.50" font-size="13" font-weight="600" fill="#95a3b5" text-anchor="middle" dominant-baseline="middle">wait</text>
+<rect x="972.44" y="309.00" width="33.00" height="21.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1"/>
+<text x="988.94" y="319.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">U3</text>
+<rect x="1040.68" y="309.00" width="33.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="1057.18" y="319.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">A3</text>
+<rect x="1090.68" y="309.00" width="24.00" height="21.00" rx="4" fill="#fff0d0" stroke="#95621d" stroke-width="1"/>
+<text x="1102.68" y="319.50" font-size="12" font-weight="600" fill="#95621d" text-anchor="middle" dominant-baseline="middle">E</text>
+<rect x="599.18" y="349.00" width="188.09" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="693.23" y="361.50" font-size="13" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">old audio</text>
+<line x1="789.27" y1="346.00" x2="789.27" y2="378.00" stroke="#bc4354" stroke-width="3"/>
+<text x="796.27" y="344.00" font-size="11" font-weight="700" fill="#bc4354" text-anchor="start" dominant-baseline="middle">cut</text>
+<rect x="851.93" y="349.00" width="238.64" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="971.25" y="361.50" font-size="13" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">new audio</text>
+<rect x="1104.68" y="349.00" width="117.32" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="1163.34" y="361.50" font-size="13" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">new audio</text>
+<path d="M 662.89 232 Q 690.70 269 718.50 269" stroke="#bc4354" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26.00" y="436.00" width="1228.00" height="300.00" rx="13" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+<rect x="41.00" y="450.00" width="28.00" height="28.00" rx="7" fill="#172b40" stroke="none" stroke-width="1"/>
+<text x="55.00" y="464.00" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">B</text>
+<text x="81.00" y="464.00" font-size="22" font-weight="700" fill="#172b40" text-anchor="start" dominant-baseline="middle">Sync Channel Fusion</text>
+<text x="1223.00" y="464.00" font-size="14" font-weight="500" fill="#617186" text-anchor="end" dominant-baseline="middle">Frame clock · fused input/output</text>
+<rect x="213.00" y="498.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="514.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Clock / event</text>
+<rect x="213.00" y="538.00" width="1011.00" height="33.00" rx="3" fill="#fbfcfe" stroke="none" stroke-width="1"/>
+<text x="47.00" y="554.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">User input</text>
+<rect x="213.00" y="578.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="594.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Model compute</text>
+<rect x="213.00" y="618.00" width="1011.00" height="33.00" rx="3" fill="#fbfcfe" stroke="none" stroke-width="1"/>
+<text x="47.00" y="634.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Context update</text>
+<rect x="213.00" y="658.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="674.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Speaker output</text>
+<line x1="213.00" y1="493.00" x2="213.00" y2="691.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="465.75" y1="493.00" x2="465.75" y2="691.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="718.50" y1="493.00" x2="718.50" y2="691.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="971.25" y1="493.00" x2="971.25" y2="691.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="1224.00" y1="493.00" x2="1224.00" y2="691.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="662.89" y1="494.00" x2="662.89" y2="691.00" stroke="#bc4354" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="654.89" y="491.00" font-size="12" font-weight="700" fill="#bc4354" text-anchor="end" dominant-baseline="middle">barge-in</text>
+<text x="47.00" y="716.00" font-size="14" font-weight="500" fill="#172b40" text-anchor="start" dominant-baseline="middle">Each tick consumes new input + model history. The temporal step rate is not total token throughput.</text>
+<line x1="213.00" y1="501.00" x2="213.00" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 209.00 518 L 213.00 524 L 217.00 518 Z" fill="#617186"/>
+<line x1="276.19" y1="501.00" x2="276.19" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 272.19 518 L 276.19 524 L 280.19 518 Z" fill="#617186"/>
+<line x1="339.38" y1="501.00" x2="339.38" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 335.38 518 L 339.38 524 L 343.38 518 Z" fill="#617186"/>
+<line x1="402.56" y1="501.00" x2="402.56" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 398.56 518 L 402.56 524 L 406.56 518 Z" fill="#617186"/>
+<line x1="465.75" y1="501.00" x2="465.75" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 461.75 518 L 465.75 524 L 469.75 518 Z" fill="#617186"/>
+<line x1="528.94" y1="501.00" x2="528.94" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 524.94 518 L 528.94 524 L 532.94 518 Z" fill="#617186"/>
+<line x1="592.12" y1="501.00" x2="592.12" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 588.12 518 L 592.12 524 L 596.12 518 Z" fill="#617186"/>
+<line x1="655.31" y1="501.00" x2="655.31" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 651.31 518 L 655.31 524 L 659.31 518 Z" fill="#617186"/>
+<line x1="718.50" y1="501.00" x2="718.50" y2="518.00" stroke="#bc4354" stroke-width="1.6"/>
+<path d="M 714.50 518 L 718.50 524 L 722.50 518 Z" fill="#bc4354"/>
+<line x1="781.69" y1="501.00" x2="781.69" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 777.69 518 L 781.69 524 L 785.69 518 Z" fill="#617186"/>
+<line x1="844.88" y1="501.00" x2="844.88" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 840.88 518 L 844.88 524 L 848.88 518 Z" fill="#617186"/>
+<line x1="908.06" y1="501.00" x2="908.06" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 904.06 518 L 908.06 524 L 912.06 518 Z" fill="#617186"/>
+<line x1="971.25" y1="501.00" x2="971.25" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 967.25 518 L 971.25 524 L 975.25 518 Z" fill="#617186"/>
+<line x1="1034.44" y1="501.00" x2="1034.44" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 1030.44 518 L 1034.44 524 L 1038.44 518 Z" fill="#617186"/>
+<line x1="1097.62" y1="501.00" x2="1097.62" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 1093.62 518 L 1097.62 524 L 1101.62 518 Z" fill="#617186"/>
+<line x1="1160.81" y1="501.00" x2="1160.81" y2="518.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 1156.81 518 L 1160.81 524 L 1164.81 518 Z" fill="#617186"/>
+<path d="M 233.22 554 L 237.14 565.06 L 241.06 544.78 L 244.99 554.08 L 248.91 557.06 L 252.83 546.02 L 256.75 554.44 L 260.67 562.12 L 264.60 550.57 L 268.52 554.21 L 272.44 562.45 L 276.36 542.42 L 280.28 554.57 L 284.21 556.78 L 288.13 549.51 L 292.05 554.93 L 295.97 564.34 L 299.89 547.22 L 303.82 554.31 L 307.74 558.77 L 311.66 543.17 L 315.58 555.43 L 319.50 559.11 L 323.43 551.22 L 327.35 554.93 L 331.27 563.78 L 335.19 543.37 L 339.11 554.82 L 343.04 556.47 L 346.96 546.51 L 350.88 556.15 L 354.80 562.11 L 358.72 549.71 L 362.65 554.66 L 366.57 560.86 L 370.49 541.70 L 374.41 555.92 L 378.33 556.87 L 382.26 550.01 L 386.18 556.19 L 390.10 563.48 L 394.02 545.83 L 397.94 554.78 L 401.87 557.59 L 405.79 543.39 L 409.71 557.15 L 413.63 559.29 L 417.55 551.04 L 421.48 555.57 L 425.40 562.25 L 429.32 542.22 L 433.24 555.80 L 437.16 556.06 L 441.09 547.24 L 445.01 557.70 L 448.93 561.70 L 452.85 548.70 L 456.77 555.00 L 460.69 554" stroke="#2976a8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 662.89 554 L 666.90 565.06 L 670.91 544.78 L 674.92 554.08 L 678.93 557.06 L 682.94 546.02 L 686.95 554.44 L 690.96 562.12 L 694.97 550.57 L 698.98 554.21 L 702.99 562.45 L 707.00 542.42 L 711.00 554.57 L 715.01 556.78 L 719.02 549.51 L 723.03 554.93 L 727.04 564.34 L 731.05 547.22 L 735.06 554.31 L 739.07 558.77 L 743.08 543.17 L 747.09 555.43 L 751.10 559.11 L 755.11 551.22 L 759.11 554.93 L 763.12 563.78 L 767.13 543.37 L 771.14 554.82 L 775.15 556.47 L 779.16 554" stroke="#bc4354" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341.90" y="570.00" font-size="10" font-weight="500" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">initial request</text>
+<text x="728.61" y="570.00" font-size="10" font-weight="500" fill="#bc4354" text-anchor="middle" dominant-baseline="middle">correction</text>
+<line x1="213.00" y1="554.00" x2="1224.00" y2="554.00" stroke="#abc1d4" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="217.53" y="581.00" width="51.60" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="243.33" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="225.83" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="243.33" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z1</text>
+<rect x="280.72" y="581.00" width="51.60" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="306.52" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="289.02" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="306.52" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z2</text>
+<rect x="343.90" y="581.00" width="51.60" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="369.71" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="352.21" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="369.71" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z3</text>
+<rect x="407.09" y="581.00" width="51.60" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="432.89" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="415.39" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="432.89" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z4</text>
+<rect x="470.28" y="581.00" width="51.60" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="496.08" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="478.58" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="496.08" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z5</text>
+<rect x="533.46" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="559.27" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="541.77" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="559.27" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z6</text>
+<rect x="596.65" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="622.45" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="604.96" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="622.46" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z7</text>
+<rect x="659.84" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="685.64" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="668.14" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="685.64" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z8</text>
+<rect x="723.03" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="748.83" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="731.33" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="748.83" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z9</text>
+<rect x="786.21" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="812.02" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="794.52" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="812.02" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z10</text>
+<rect x="849.40" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="875.20" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="857.71" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="875.21" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z11</text>
+<rect x="912.59" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="938.39" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="920.89" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="938.39" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z12</text>
+<rect x="975.78" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="1001.58" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="984.08" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="1001.58" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z13</text>
+<rect x="1038.96" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="1064.77" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="1047.27" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="1064.77" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z14</text>
+<rect x="1102.15" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="1127.95" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="1110.45" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="1127.95" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z15</text>
+<rect x="1165.34" y="581.00" width="51.61" height="25.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1.2"/>
+<text x="1191.14" y="593.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">F</text>
+<rect x="1173.64" y="621.00" width="35.00" height="21.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="1191.14" y="631.50" font-size="12" font-weight="600" fill="#7656aa" text-anchor="middle" dominant-baseline="middle">z16</text>
+<rect x="533.46" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="596.65" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="659.84" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="786.21" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="849.40" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="912.59" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="975.78" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="1038.96" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="1102.15" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<rect x="1165.34" y="661.00" width="54.13" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<line x1="776.63" y1="658.00" x2="776.63" y2="690.00" stroke="#bc4354" stroke-width="3"/>
+<text x="783.63" y="656.00" font-size="11" font-weight="700" fill="#bc4354" text-anchor="start" dominant-baseline="middle">cut</text>
+<text x="875.21" y="656.00" font-size="11" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">new frames</text>
+<path d="M 662.89 544 Q 695.75 588 718.50 581" stroke="#bc4354" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26.00" y="748.00" width="1228.00" height="300.00" rx="13" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+<rect x="41.00" y="762.00" width="28.00" height="28.00" rx="7" fill="#172b40" stroke="none" stroke-width="1"/>
+<text x="55.00" y="776.00" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">C</text>
+<text x="81.00" y="776.00" font-size="22" font-weight="700" fill="#172b40" text-anchor="start" dominant-baseline="middle">Async Autoregressive</text>
+<text x="1223.00" y="776.00" font-size="14" font-weight="500" fill="#617186" text-anchor="end" dominant-baseline="middle">Event-driven scheduling · free-running decode</text>
+<rect x="213.00" y="810.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="826.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Clock / event</text>
+<rect x="213.00" y="850.00" width="1011.00" height="33.00" rx="3" fill="#fbfcfe" stroke="none" stroke-width="1"/>
+<text x="47.00" y="866.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">User input</text>
+<rect x="213.00" y="890.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="906.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Model compute</text>
+<rect x="213.00" y="930.00" width="1011.00" height="33.00" rx="3" fill="#fbfcfe" stroke="none" stroke-width="1"/>
+<text x="47.00" y="946.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Context update</text>
+<rect x="213.00" y="970.00" width="1011.00" height="33.00" rx="3" fill="#f6f8fb" stroke="none" stroke-width="1"/>
+<text x="47.00" y="986.00" font-size="14" font-weight="600" fill="#172b40" text-anchor="start" dominant-baseline="middle">Speaker output</text>
+<line x1="213.00" y1="805.00" x2="213.00" y2="1003.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="465.75" y1="805.00" x2="465.75" y2="1003.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="718.50" y1="805.00" x2="718.50" y2="1003.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="971.25" y1="805.00" x2="971.25" y2="1003.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="1224.00" y1="805.00" x2="1224.00" y2="1003.00" stroke="#dce4ed" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="662.89" y1="806.00" x2="662.89" y2="1003.00" stroke="#bc4354" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="654.89" y="803.00" font-size="12" font-weight="700" fill="#bc4354" text-anchor="end" dominant-baseline="middle">barge-in</text>
+<text x="47.00" y="1028.00" font-size="14" font-weight="500" fill="#172b40" text-anchor="start" dominant-baseline="middle">A new input can trigger a decision to continue, interrupt, or restart. No fixed speech-frame decode budget.</text>
+<line x1="465.75" y1="813.00" x2="465.75" y2="830.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 461.75 830 L 465.75 836 L 469.75 830 Z" fill="#617186"/>
+<line x1="690.70" y1="813.00" x2="690.70" y2="830.00" stroke="#bc4354" stroke-width="1.6"/>
+<path d="M 686.70 830 L 690.70 836 L 694.70 830 Z" fill="#bc4354"/>
+<line x1="794.32" y1="813.00" x2="794.32" y2="830.00" stroke="#617186" stroke-width="1.6"/>
+<path d="M 790.32 830 L 794.32 836 L 798.32 830 Z" fill="#617186"/>
+<text x="352.01" y="825.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">input arrives</text>
+<text x="700.70" y="823.00" font-size="12" font-weight="600" fill="#bc4354" text-anchor="start" dominant-baseline="middle">check</text>
+<text x="920.70" y="825.00" font-size="12" font-weight="500" fill="#617186" text-anchor="middle" dominant-baseline="middle">no new event: continue</text>
+<path d="M 233.22 866 L 237.14 877.06 L 241.06 856.78 L 244.99 866.08 L 248.91 869.06 L 252.83 858.02 L 256.75 866.44 L 260.67 874.12 L 264.60 862.57 L 268.52 866.21 L 272.44 874.45 L 276.36 854.42 L 280.28 866.57 L 284.21 868.78 L 288.13 861.51 L 292.05 866.93 L 295.97 876.34 L 299.89 859.22 L 303.82 866.31 L 307.74 870.77 L 311.66 855.17 L 315.58 867.43 L 319.50 871.11 L 323.43 863.22 L 327.35 866.93 L 331.27 875.78 L 335.19 855.37 L 339.11 866.82 L 343.04 868.47 L 346.96 858.51 L 350.88 868.15 L 354.80 874.11 L 358.72 861.71 L 362.65 866.66 L 366.57 872.86 L 370.49 853.70 L 374.41 867.92 L 378.33 868.87 L 382.26 862.01 L 386.18 868.19 L 390.10 875.48 L 394.02 857.83 L 397.94 866.78 L 401.87 869.59 L 405.79 855.39 L 409.71 869.15 L 413.63 871.29 L 417.55 863.04 L 421.48 867.57 L 425.40 874.25 L 429.32 854.22 L 433.24 867.80 L 437.16 868.06 L 441.09 859.24 L 445.01 869.70 L 448.93 873.70 L 452.85 860.70 L 456.77 867.00 L 460.69 866" stroke="#2976a8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 662.89 866 L 666.90 877.06 L 670.91 856.78 L 674.92 866.08 L 678.93 869.06 L 682.94 858.02 L 686.95 866.44 L 690.96 874.12 L 694.97 862.57 L 698.98 866.21 L 702.99 874.45 L 707.00 854.42 L 711.00 866.57 L 715.01 868.78 L 719.02 861.51 L 723.03 866.93 L 727.04 876.34 L 731.05 859.22 L 735.06 866.31 L 739.07 870.77 L 743.08 855.17 L 747.09 867.43 L 751.10 871.11 L 755.11 863.22 L 759.11 866.93 L 763.12 875.78 L 767.13 855.37 L 771.14 866.82 L 775.15 868.47 L 779.16 866" stroke="#bc4354" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341.90" y="882.00" font-size="10" font-weight="500" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">initial request</text>
+<text x="728.61" y="882.00" font-size="10" font-weight="500" fill="#bc4354" text-anchor="middle" dominant-baseline="middle">correction</text>
+<line x1="213.00" y1="866.00" x2="1224.00" y2="866.00" stroke="#abc1d4" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="467.75" y="893.00" width="38.97" height="25.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1.2"/>
+<text x="487.23" y="905.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">P</text>
+<rect x="510.72" y="893.00" width="177.98" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="599.71" y="905.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">continuous decode</text>
+<rect x="692.70" y="893.00" width="99.63" height="25.00" rx="4" fill="#fff0d0" stroke="#95621d" stroke-width="1.2"/>
+<text x="742.51" y="905.50" font-size="12" font-weight="600" fill="#95621d" text-anchor="middle" dominant-baseline="middle">decision</text>
+<rect x="796.32" y="893.00" width="33.91" height="25.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1.2"/>
+<text x="813.28" y="905.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">P</text>
+<rect x="834.24" y="893.00" width="387.76" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="1028.12" y="905.50" font-size="13" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">new autoregressive decode</text>
+<rect x="469.47" y="933.00" width="33.00" height="21.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1"/>
+<text x="485.97" y="943.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">U1</text>
+<rect x="519.99" y="933.00" width="28.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="533.99" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">a1</text>
+<rect x="555.38" y="933.00" width="28.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="569.38" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">a2</text>
+<rect x="590.76" y="933.00" width="28.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="604.76" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">a3</text>
+<rect x="626.15" y="933.00" width="28.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="640.15" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">a4</text>
+<rect x="659.00" y="933.00" width="28.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="673.00" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">a5</text>
+<rect x="688.17" y="933.00" width="103.63" height="21.00" rx="4" fill="#fae3e7" stroke="#bc4354" stroke-width="1"/>
+<text x="739.98" y="943.50" font-size="11" font-weight="600" fill="#bc4354" text-anchor="middle" dominant-baseline="middle">stop / retain prefix</text>
+<rect x="795.52" y="933.00" width="33.00" height="21.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1"/>
+<text x="812.02" y="943.50" font-size="12" font-weight="600" fill="#2976a8" text-anchor="middle" dominant-baseline="middle">U2</text>
+<rect x="849.07" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="862.57" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b1</text>
+<rect x="884.45" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="897.95" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b2</text>
+<rect x="919.84" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="933.34" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b3</text>
+<rect x="955.22" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="968.72" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b4</text>
+<rect x="990.61" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="1004.11" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b5</text>
+<rect x="1025.99" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="1039.49" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b6</text>
+<rect x="1061.38" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="1074.88" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b7</text>
+<rect x="1096.76" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="1110.26" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b8</text>
+<rect x="1132.15" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="1145.65" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b9</text>
+<rect x="1167.53" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="1181.03" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b10</text>
+<rect x="1202.92" y="933.00" width="27.00" height="21.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="1216.42" y="943.50" font-size="12" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">b11</text>
+<rect x="561.27" y="973.00" width="231.06" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="676.80" y="985.50" font-size="13" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">old audio</text>
+<line x1="794.32" y1="970.00" x2="794.32" y2="1002.00" stroke="#bc4354" stroke-width="3"/>
+<text x="801.32" y="968.00" font-size="11" font-weight="700" fill="#bc4354" text-anchor="start" dominant-baseline="middle">cut</text>
+<rect x="884.79" y="973.00" width="337.21" height="25.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1.2"/>
+<text x="1053.39" y="985.50" font-size="13" font-weight="600" fill="#23856d" text-anchor="middle" dominant-baseline="middle">new audio</text>
+<path d="M 662.89 856 Q 678.06 895 690.70 893" stroke="#bc4354" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="43.00" y="1075.00" width="17.00" height="17.00" rx="4" fill="#dceefa" stroke="#2976a8" stroke-width="1"/>
+<text x="68.00" y="1083.50" font-size="13" font-weight="500" fill="#172b40" text-anchor="start" dominant-baseline="middle">P / U: input &amp; prefill</text>
+<rect x="281.00" y="1075.00" width="17.00" height="17.00" rx="4" fill="#d8f0e8" stroke="#23856d" stroke-width="1"/>
+<text x="306.00" y="1083.50" font-size="13" font-weight="500" fill="#172b40" text-anchor="start" dominant-baseline="middle">Decode / output</text>
+<rect x="519.00" y="1075.00" width="17.00" height="17.00" rx="4" fill="#eee6fa" stroke="#7656aa" stroke-width="1"/>
+<text x="544.00" y="1083.50" font-size="13" font-weight="500" fill="#172b40" text-anchor="start" dominant-baseline="middle">F / z: fused step</text>
+<rect x="757.00" y="1075.00" width="17.00" height="17.00" rx="4" fill="#fff0d0" stroke="#95621d" stroke-width="1"/>
+<text x="782.00" y="1083.50" font-size="13" font-weight="500" fill="#172b40" text-anchor="start" dominant-baseline="middle">EOC / control decision</text>
+<rect x="995.00" y="1075.00" width="17.00" height="17.00" rx="4" fill="#fae3e7" stroke="#bc4354" stroke-width="1"/>
+<text x="1020.00" y="1083.50" font-size="13" font-weight="500" fill="#172b40" text-anchor="start" dominant-baseline="middle">Intervention / cut</text>
+<text x="43.00" y="1110.00" font-size="13" font-weight="400" fill="#617186" text-anchor="start" dominant-baseline="middle">Context updates show logical order, not token counts or cache implementation. Playback timing and interruption behavior are illustrative.</text>
+</g></svg>
